@@ -152,7 +152,7 @@ footer a{color:#ffd0e1}
     <p class="lead rv">Trois étapes suffisent pour commencer.</p>
     <div class="steps">
       <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="7" width="34" height="30" rx="6" fill="#e0115f22" stroke="#e0115f" stroke-width="2.5"/><path d="M13 17h18M13 23h12M13 29h15" stroke="#e0115f" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Vous choisissez une formation.</h3><p>Le programme complet est visible. Vous pouvez lire les introductions gratuitement.</p></div>
-      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" fill="#3d7bff22" stroke="#3d7bff" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" stroke="#3d7bff" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" fill="#3d7bff"/></svg><h3>Vous demandez votre accès.</h3><p>Vous m'écrivez par WhatsApp ou par e-mail. Je vous réponds avec les modalités et votre mot de passe.</p></div>
+      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" fill="#3d7bff22" stroke="#3d7bff" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" stroke="#3d7bff" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" fill="#3d7bff"/></svg><h3>Vous demandez votre accès.</h3><p>Vous remplissez le formulaire de demande. Après le paiement, vous recevez votre mot de passe par e-mail.</p></div>
       <div class="rv"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#0b7a4b22" stroke="#0b7a4b" stroke-width="2.5"/><path d="M15 22.5l5 5 9-10" stroke="#0b7a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Vous avancez à votre rythme.</h3><p>Votre progression reste dans votre navigateur. Vous reprenez là où vous vous êtes arrêté.</p></div>
     </div>
   </section>
@@ -242,10 +242,10 @@ footer a{color:#ffd0e1}
     </form>
     <aside class="side-note rv">
       <h3>Ce qui se passe ensuite</h3>
-      <p>Je lis votre message et je vous réponds rapidement.</p>
-      <p>Je vous envoie les modalités de paiement de la formation.</p>
-      <p>Dès que c'est réglé, je vous donne votre mot de passe. Vous l'entrez sur la page de la formation et le circuit complet s'ouvre.</p>
-      <p>Si le bouton ne s'ouvre pas, écrivez-moi directement.<br>WhatsApp : +216 52 423 873<br>E-mail : ilungadaan@gmail.com</p>
+      <p>Vous recevez tout de suite un e-mail qui confirme votre demande.</p>
+      <p>Je vous contacte pour les modalités de paiement de la formation.</p>
+      <p>Dès que c'est réglé, vous recevez par e-mail votre lien et votre mot de passe. Vous l'entrez sur la page de la formation et le circuit complet s'ouvre.</p>
+      <p>Une question ? Écrivez-moi à ilungadaan@gmail.com.</p>
     </aside>
   </section>
 </section>
@@ -450,7 +450,7 @@ function reqText(){
 function updReq(){const t=reqText();$('r-prev').textContent=t;$('r-wa').href='https://wa.me/21652423873?text='+encodeURIComponent(t);$('r-em').href='mailto:ilungadaan@gmail.com?subject='+encodeURIComponent('Demande d\'accès : '+$('r-form').value)+'&body='+encodeURIComponent(t)}
 $('reqf').addEventListener('input',updReq);$('reqf').addEventListener('submit',e=>e.preventDefault());
 const APPS_URL='https://script.google.com/macros/s/AKfycby5QSeWiRLt9XrAeVz-7pzKQbkfz9wx6U1NX3wDKvGSIbKy0GmlsPwPfidmpisE0Vflvw/exec';
-if(APPS_URL){const s=$('r-send');s.style.display='';$('r-mail').required=true;const ph=document.querySelector('#v-demande .phead p');if(ph)ph.textContent="Remplissez ce formulaire et envoyez votre demande. Je reçois tout de suite un e-mail, et vous recevez une confirmation.";$('r-wa').textContent='Ou par WhatsApp';$('r-em').style.display='none';
+if(APPS_URL){const s=$('r-send');s.style.display='';$('r-mail').required=true;const ph=document.querySelector('#v-demande .phead p');if(ph)ph.textContent="Remplissez ce formulaire et envoyez votre demande. Je reçois tout de suite un e-mail, et vous recevez une confirmation.";$('r-wa').style.display='none';$('r-copy').style.display='none';$('r-prev').parentElement.style.display='none';$('r-em').style.display='none';
  s.onclick=async()=>{const v=id=>$(id).value.trim(),out=$('copied');
   if(!v('r-nom')){out.textContent='Indiquez votre nom complet.';$('r-nom').focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('r-mail'))){out.textContent='Indiquez une adresse e-mail valide. Votre accès sera envoyé à cette adresse.';$('r-mail').focus();return}
@@ -458,7 +458,7 @@ if(APPS_URL){const s=$('r-send');s.style.display='';$('r-mail').required=true;co
   s.disabled=true;s.textContent='Envoi en cours…';
   try{await fetch(APPS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({nom:v('r-nom'),email:v('r-mail'),tel:v('r-tel'),formation:c.id,niveau:v('r-niv'),message:v('r-msg'),site:$('r-site').value})});
    out.textContent='Merci ! Votre demande est envoyée. Vous allez recevoir un e-mail de confirmation. Pensez à regarder dans les spams.';s.textContent='Demande envoyée';toast('Demande envoyée');burst()}
-  catch(e){s.disabled=false;s.textContent='Envoyer ma demande';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion, ou envoyez votre demande par WhatsApp."}}}
+  catch(e){s.disabled=false;s.textContent='Envoyer ma demande';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion, ou écrivez-moi à ilungadaan@gmail.com."}}}
 $('r-copy').onclick=async()=>{try{await navigator.clipboard.writeText(reqText());$('copied').textContent='Message copié. Collez-le dans WhatsApp ou dans votre e-mail.'}catch(e){$('copied').textContent='La copie a été refusée. Sélectionnez le texte du message et copiez-le.'}};
 
 /* ---------- page d'une formation ---------- */
