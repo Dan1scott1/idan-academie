@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iDan Académie</title>
-<meta name="claude:search" content="iDan Académie est la plateforme de formations en ligne de Dan Ilunga, formateur à Kinshasa, ouverte à tous les domaines utiles pour le travail et pour la vie. On y parcourt un catalogue de formations du niveau débutant au niveau expert, on déverrouille une formation avec un mot de passe, puis on suit des pages numérotées avec exercices, corrigés et progression. Bleu nuit et magenta, un D en forme de porte ouverte, une couleur par domaine, comme une académie en ligne de type NetAcad.">
+<meta name="claude:search" content="iDan Académie est la plateforme de formations en ligne de Dan Ilunga, formateur à Kinshasa, ouverte à tous les domaines utiles pour le travail et pour la vie. On y parcourt un catalogue de formations du niveau débutant au niveau expert, on se connecte avec son e-mail pour ouvrir une formation, puis on suit des pages numérotées avec exercices, corrigés et progression. Bleu nuit et magenta, un D en forme de porte ouverte, une couleur par domaine, comme une académie en ligne de type NetAcad.">
 <meta name="description" content="Des formations en ligne avec Dan Ilunga, du niveau débutant au niveau expert, avec un vrai accompagnement.">
 <meta name="theme-color" content="#0B1A52">
 <meta property="og:title" content="iDan Académie">
@@ -29,11 +29,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}#view:focus{outline:none
 .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
 .ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
 .btn .ico{width:20px;height:20px}
-.top nav a{display:inline-flex;align-items:center;gap:7px}.top nav a .ico{width:18px;height:18px;opacity:.8}.top nav a[aria-current] .ico{opacity:1}
+.top nav a{display:inline-flex;align-items:center;gap:7px}
+@media(min-width:900px) and (max-width:1180px){.top nav a[data-r=accueil]{display:none}.top nav a{padding-left:9px;padding-right:9px}}.top nav a .ico{width:18px;height:18px;opacity:.8}.top nav a[aria-current] .ico{opacity:1}
 .nums .ico{width:28px;height:28px;color:var(--lum);margin-bottom:10px;display:block}
 .fstats span{display:inline-flex;align-items:center;gap:6px}.fstats .ico{width:18px;height:18px;color:var(--mute)}
 .facts span{position:relative;padding-left:34px}.facts .ico{position:absolute;left:0;top:2px;width:24px;height:24px;color:var(--lum)}
-footer .ico{width:17px;height:17px;margin-inline-end:6px;color:#b4bde4}
+footer svg.ico{width:17px;height:17px;margin:0 8px 0 0;display:inline-block;vertical-align:-3px;color:#b4bde4}
 .about h2 .ico,.contact h2 .ico{width:26px;height:26px;color:var(--lum);margin-inline-end:10px;vertical-align:-.15em}
 .contact p .ico{width:18px;height:18px;margin-inline-end:8px;color:var(--mute)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:0;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
@@ -88,8 +89,9 @@ footer .ico{width:17px;height:17px;margin-inline-end:6px;color:#b4bde4}
   <nav id="tabs">
     <a href="#accueil" data-r="accueil" data-i="home" class="opt">Accueil</a>
     <a href="#formations" data-r="formations" data-i="grid">Formations</a>
-    <a href="#formateur" data-r="formateur" data-i="user">Le formateur</a>
+    <a href="#formateur" data-r="formateur" data-i="cap">Le formateur</a>
     <a href="#avis" data-r="avis" data-i="star">Avis</a>
+    <a href="#compte" data-r="compte" data-i="user" id="nav-compte">Se connecter</a>
     <a href="#demande" data-r="demande" class="nav-cta" data-i="key"><span class="lg">Demander un accès</span><span class="sm">Accès</span></a>
     <div class="nav-foot"><p>Une question ?</p><a href="https://wa.me/21652423873" data-i="chat">WhatsApp : +216 52 423 873</a><a href="mailto:ilungadaan@gmail.com" data-i="mail">ilungadaan@gmail.com</a></div>
   </nav>
@@ -263,8 +265,8 @@ footer a{color:#fff}
     <p class="lead rv">Trois étapes suffisent pour commencer.</p>
     <div class="steps">
       <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="7" width="34" height="30" rx="6" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M13 17h18M13 23h12M13 29h15" style="stroke:var(--trait)" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Vous choisissez une formation.</h3><p>Le programme complet est visible. Vous pouvez lire les introductions gratuitement.</p></div>
-      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" style="stroke:var(--trait)" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" style="fill:var(--trait)"/></svg><h3>Vous demandez votre accès.</h3><p>Vous payez 9 dollars par M-Pesa ou Orange Money, puis vous remplissez le formulaire. Vous recevez votre mot de passe par e-mail.</p></div>
-      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 22.5l5 5 9-10" style="stroke:var(--trait)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Vous avancez à votre rythme.</h3><p>Votre progression reste dans votre navigateur. Vous reprenez là où vous vous êtes arrêté.</p></div>
+      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" style="stroke:var(--trait)" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" style="fill:var(--trait)"/></svg><h3>Vous demandez votre accès.</h3><p>Vous payez 9 dollars par M-Pesa ou Orange Money, puis vous remplissez le formulaire. Votre accès est ouvert, et vous vous connectez avec votre e-mail.</p></div>
+      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 22.5l5 5 9-10" style="stroke:var(--trait)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Vous avancez à votre rythme.</h3><p>Votre progression est enregistrée dans votre compte. Vous reprenez là où vous vous êtes arrêté, sur le téléphone comme sur l'ordinateur.</p></div>
     </div>
   </section>
 
@@ -385,7 +387,7 @@ footer a{color:#fff}
     <aside class="side-note rv">
       <h3>Ce qui se passe ensuite</h3>
       <p>Vous recevez tout de suite un e-mail qui confirme votre demande.</p>
-      <p>Je vérifie votre paiement. Dès qu'il est confirmé, vous recevez par e-mail votre lien et votre mot de passe.</p>
+      <p>Je vérifie votre paiement. Dès qu'il est confirmé, votre adresse e-mail est autorisée. Vous vous connectez avec elle, sans mot de passe.</p>
       <p>Vous suivez la formation à votre rythme. À la fin de chaque module, vous réservez votre échange avec moi sur Google Meet.</p>
       <p>Les tests et l'examen final se passent aussi sur Meet, sous ma surveillance.</p>
       <p>Une question ? Écrivez-moi à ilungadaan@gmail.com.</p>
@@ -449,17 +451,35 @@ footer a{color:#fff}
   </section>
 </section>
 
+<section class="v" id="v-compte">
+  <div class="phead"><div class="wrap"><h1 id="cpt-titre">Connexion</h1><p id="cpt-sous">Connectez-vous avec l'adresse e-mail que vous avez utilisée pour votre demande d'accès. Vous recevez un code par e-mail, sans mot de passe à retenir.</p></div></div>
+  <section class="sec wrap" id="cpt-corps"></section>
+</section>
+<style>
+.login{display:grid;gap:12px;max-width:440px}
+.login input{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:17px}
+.login input:focus{border-color:var(--acc);outline:none}
+.login input.code{font:800 26px/1 Gabarito,sans-serif;letter-spacing:.4em;text-align:center}
+.login .btn{width:100%;justify-content:center}
+.login .lien{background:none;border:0;color:var(--acc);font-weight:700;cursor:pointer;padding:6px 0;justify-self:start;font-size:15px}
+.login .info{margin:0;color:var(--mute)}
+.cpt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;margin:18px 0 30px}
+.cpt-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.cpt-top b{font-size:18px}.cpt-top small{display:block;color:var(--mute)}
+.cpt-vide{background:var(--panel);border:1px dashed var(--line);border-radius:18px;padding:24px;max-width:640px}
+</style>
 <section class="v" id="v-admin">
-  <div class="phead"><div class="wrap"><h1>Espace formateur</h1><p>Cette page vous aide à envoyer les accès à vos élèves. Elle ne contient aucun mot de passe et n'enregistre rien.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Espace formateur</h1><p>Les accès se gèrent maintenant tout seuls. Cette page vous rappelle comment, et rassemble vos liens.</p></div></div>
   <section class="sec wrap req">
-    <form class="form" id="admf">
-      <h2 style="margin:0;font-size:26px">Envoyer un accès à un élève</h2>
-      <div class="two"><label>Prénom de l'élève<input id="a-nom"></label><label>Numéro WhatsApp de l'élève<input id="a-tel" inputmode="tel" placeholder="+243 8…"></label></div>
-      <div class="two"><label>Formation<select id="a-form"></select></label><label>Mot de passe de la formation<input id="a-pass" autocomplete="off" placeholder="Voir votre document privé"></label></div>
-      <div><b style="font-size:15px">Message préparé</b><div class="preview" id="a-prev"></div></div>
-      <div class="send"><a class="btn wa" id="a-wa" href="https://wa.me/">Envoyer par WhatsApp</a><button class="btn o" type="button" id="a-copy">Copier le message</button></div>
-      <div id="a-ok" style="color:var(--ok);font-weight:700;min-height:1.6em" aria-live="polite"></div>
-    </form>
+    <div class="form">
+      <h2 style="margin:0;font-size:26px" data-i="key">Comment vos élèves accèdent aux cours</h2>
+      <p>Un élève paie, puis remplit le formulaire de demande. Vous recevez un e-mail avec le paiement à vérifier et un bouton « Approuver ».</p>
+      <p>Quand vous approuvez, son adresse e-mail est autorisée pour la formation. Il reçoit un e-mail de bienvenue, sans mot de passe.</p>
+      <p>Pour se connecter, il tape son adresse sur le site et reçoit un code à six chiffres. Il reste connecté sur son appareil, et sa progression le suit partout.</p>
+      <h2 style="margin:10px 0 0;font-size:22px" data-i="users">Votre liste d'élèves</h2>
+      <p>Tout est dans votre feuille Google Sheets « iDan Académie : demandes », onglet « Élèves ». Vous y voyez la dernière connexion et la progression de chacun.</p>
+      <p>Pour retirer un accès, remplacez « Actif » par « Retiré » dans la colonne Accès. Pour en donner un sans demande, ajoutez une ligne avec l'e-mail, le nom, l'identifiant de la formation (par exemple excel) et « Actif ».</p>
+    </div>
     <aside class="side-note">
       <h3>Les liens de vos formations</h3>
       <div id="a-links"></div>
@@ -618,7 +638,7 @@ const ICO={
  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'
 };
 function ic(n,c){return ICO[n]?`<svg class="ico${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`:''}
-const BTN_ICO=[['Voir les formations','grid'],['Voir tous les avis','star'],['Demander un accès','key'],['Je commence','arrow',1],['Découvrir la formation','arrow',1],['Voir les formations','arrow',1],['Lire l','book'],['Commencer','play'],['Reprendre','play'],['Déverrouiller','lock'],['Entrer mon mot de passe','lock'],['Envoyer','send'],['Réserver','cal'],['Copier','copy'],['Numéro copié','check'],['Être prévenu','bell'],['Ou par WhatsApp','chat'],['‹ Tous les domaines','back'],['Oui','check'],['Préparer','send']];
+const BTN_ICO=[['Voir les formations','grid'],['Voir tous les avis','star'],['Demander un accès','key'],['Je commence','arrow',1],['Découvrir la formation','arrow',1],['Voir les formations','arrow',1],['Lire l','book'],['Commencer','play'],['Reprendre','play'],['Déverrouiller','lock'],['Recevoir mon code','mail'],['Se connecter','key'],['Me connecter','key'],['Se déconnecter','back'],['Mon espace','user'],['Ouvrir','arrow',1],['Entrer mon mot de passe','lock'],['Envoyer','send'],['Réserver','cal'],['Copier','copy'],['Numéro copié','check'],['Être prévenu','bell'],['Ou par WhatsApp','chat'],['‹ Tous les domaines','back'],['Oui','check'],['Préparer','send']];
 function decorer(root){
   (root||document).querySelectorAll('.btn:not([data-ico])').forEach(b=>{const t=b.textContent.trim();const m=BTN_ICO.find(([k])=>t.startsWith(k));b.dataset.ico='1';if(!m||b.querySelector('svg'))return;
     if(m[2])b.insertAdjacentHTML('beforeend',ic(m[1]));else b.insertAdjacentHTML('afterbegin',ic(m[1]));if(t.startsWith('‹ ')){b.firstChild.nextSibling.textContent=t.slice(2)}});
@@ -658,6 +678,65 @@ async function unlock(id,pw){
   store.set('idan-key-'+id,tob64(await crypto.subtle.exportKey('raw',key)));
 }
 const isOpen=id=>!!CONTENT[id];
+
+/* ---------- connexion par e-mail ---------- */
+const SES_KEY='idan-session';
+let SES=store.get(SES_KEY,null);
+async function api(a,params){
+  const r=await fetch(APPS_URL,{method:'POST',body:new URLSearchParams({a,...params})});
+  return r.json();
+}
+function majNav(){const n=$('nav-compte');if(!n)return;const t=SES?'Mon espace':'Se connecter';if(n.lastChild&&n.lastChild.nodeType===3)n.lastChild.textContent=t;else n.append(t)}
+async function appliquerSession(r){
+  SES={token:r.token,email:r.email,nom:r.nom||''};store.set(SES_KEY,SES);
+  const ok=new Set();
+  for(const f of r.formations||[]){ok.add(f.id);
+    if(!CONTENT[f.id]||store.get('idan-cle-'+f.id,null)!==f.cle){try{await loadCourse(f.id);await unlock(f.id,f.cle);store.set('idan-cle-'+f.id,f.cle)}catch(e){}}}
+  CAT.forEach(c=>{if(!ok.has(c.id)){store.del('idan-key-'+c.id);store.del('idan-cle-'+c.id);delete CONTENT[c.id]}});
+  for(const [fid,ids] of Object.entries(r.progression||{}))(ids||[]).forEach(t=>{if(t)done[t]=1});
+  store.set(KEY,done);majNav();
+}
+function deconnecter(){SES=null;store.del(SES_KEY);CAT.forEach(c=>{store.del('idan-key-'+c.id);store.del('idan-cle-'+c.id);delete CONTENT[c.id]});done={};store.set(KEY,done);majNav()}
+async function verifierSession(){
+  if(!SES){CAT.forEach(c=>{store.del('idan-key-'+c.id);delete CONTENT[c.id]});majNav();return}
+  majNav();if(!APPS_URL)return;
+  try{const r=await api('moi',{token:SES.token});if(r.ok){await appliquerSession(r);route()}else if(r.deconnecte){deconnecter();route()}}catch(e){}
+}
+const progAttente={};
+function syncProg(fid){if(!SES||!APPS_URL||!fid)return;clearTimeout(progAttente[fid]);
+  progAttente[fid]=setTimeout(()=>{const ids=Object.keys(done).filter(k=>k.startsWith(fid+'-')).join(',');api('prog',{token:SES.token,formation:fid,ids}).catch(()=>{})},1500)}
+function loginBox(el,apres){
+  let email='';
+  const etape1=()=>{el.innerHTML=`<form class="login"><label for="lg-mail" class="info">Votre adresse e-mail</label><input id="lg-mail" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.com" required><p class="err" id="lg-err" aria-live="polite"></p><button class="btn p" type="submit">Recevoir mon code</button></form>`;
+    const f=el.querySelector('form');f.onsubmit=async e=>{e.preventDefault();email=$('lg-mail').value.trim().toLowerCase();const er=$('lg-err'),b=f.querySelector('button');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){er.textContent='Indiquez une adresse e-mail valide.';return}
+      b.disabled=true;b.textContent='Envoi du code…';
+      try{const r=await api('code',{email});if(r.ok)etape2();else{er.textContent=r.erreur||"L'envoi n'a pas marché.";b.disabled=false;b.textContent='Recevoir mon code'}}
+      catch(x){er.textContent="Connexion impossible. Vérifiez votre réseau et réessayez.";b.disabled=false;b.textContent='Recevoir mon code'}}};
+  const etape2=()=>{el.innerHTML=`<form class="login"><p class="info">Si l'adresse <b>${esc(email)}</b> est inscrite, vous venez de recevoir un code à six chiffres. Regardez aussi dans les spams.</p><label for="lg-code" class="info">Votre code</label><input id="lg-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><p class="err" id="lg-err" aria-live="polite"></p><button class="btn p" type="submit">Se connecter</button><button class="lien" type="button" id="lg-autre">Changer d'adresse ou renvoyer un code</button><p class="info" style="font-size:14px">Pas de code ? Votre adresse n'est peut-être pas encore inscrite. <a href="#demande" style="color:var(--acc);font-weight:700">Faites une demande d'accès.</a></p></form>`;
+    $('lg-autre').onclick=etape1;const f=el.querySelector('form');$('lg-code').focus();
+    f.onsubmit=async e=>{e.preventDefault();const code=$('lg-code').value.replace(/\D/g,''),er=$('lg-err'),b=f.querySelector('button');
+      if(code.length!==6){er.textContent='Le code contient six chiffres.';return}
+      b.disabled=true;b.textContent='Connexion…';
+      try{const r=await api('verif',{email,code});if(r.ok){await appliquerSession(r);toast(r.formations.length?'Bienvenue ! Vous êtes connecté.':'Vous êtes connecté.');burst();apres&&apres()}
+        else{er.textContent=r.erreur||'Ce code ne correspond pas.';b.disabled=false;b.textContent='Se connecter'}}
+      catch(x){er.textContent="Connexion impossible. Vérifiez votre réseau et réessayez.";b.disabled=false;b.textContent='Se connecter'}}};
+  etape1();
+}
+async function renderCompte(){
+  const c=$('cpt-corps');
+  if(!SES){$('cpt-titre').textContent='Connexion';$('cpt-sous').textContent="Connectez-vous avec l'adresse e-mail que vous avez utilisée pour votre demande d'accès. Vous recevez un code par e-mail, sans mot de passe à retenir.";
+    c.innerHTML='<div class="cpt-vide"><div id="cpt-login"></div></div>';loginBox($('cpt-login'),()=>renderCompte());return}
+  $('cpt-titre').textContent=SES.nom?'Bonjour '+SES.nom.split(' ')[0]:'Mon espace';
+  $('cpt-sous').textContent='Retrouvez ici vos formations et votre progression, sur tous vos appareils.';
+  const mes=CAT.filter(x=>CONTENT[x.id]||store.get('idan-key-'+x.id,null));
+  c.innerHTML=`<div class="cpt-top"><div><small>Connecté avec</small><b>${esc(SES.email)}</b></div><button class="btn o" type="button" id="cpt-out">Se déconnecter</button></div>
+    <h2 style="margin:30px 0 0">Mes formations</h2>
+    ${mes.length?`<div class="cpt-grid">${mes.map(card).join('')}</div>`:`<div class="cpt-vide" style="margin-top:18px"><p style="margin:0 0 14px">Votre adresse n'a encore accès à aucune formation. Dès que votre demande est approuvée, vos formations apparaissent ici.</p><a class="btn p" href="#formations">Voir les formations</a></div>`}
+    <p style="color:var(--mute)">Une question ? Écrivez-moi sur <a href="https://wa.me/21652423873" style="color:var(--acc);font-weight:700">WhatsApp</a>.</p>`;
+  c.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));c.querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');
+  $('cpt-out').onclick=()=>{deconnecter();toast('Vous êtes déconnecté.');renderCompte()};
+}
 const nDone=id=>Object.keys(done).filter(k=>k.startsWith(id+'-')).length;
 const pctOf=c=>Math.min(100,Math.round(nDone(c.id)/c.pages*100));
 
@@ -762,14 +841,12 @@ function renderCourse(id){
       d.units.map((u,ui)=>{const n=u.topics.filter(t=>done[t.id]).length,cls=u.kind==='test'||u.kind==='exam'?' t':u.kind==='module'?'':' r';
         return `<div class="pu${cls} rv"><button aria-expanded="false"><i>${esc(u.num||(u.kind==='test'?'T':u.kind==='exam'?'E':'•'))}</i><span><small>${esc(u.label)}</small><b>${esc(u.title)}</b></span><small>${n}/${u.topics.length}</small></button><ol>${
         u.topics.map(t=>`<li><em>${esc(t.n||'')}</em><a href="#${t.id}">${esc(t.k==='intro'?'Introduction':t.t)}</a>${!open&&!t.f?' 🔒':done[t.id]?' ✓':''}</li>`).join('')}</ol></div>`}).join('')}</div></div>
-    <aside class="lock">${open?`<h2>Votre accès est ouvert</h2><p>Vous avez terminé ${p} % de la formation.</p><div class="meter"><b style="width:${p}%"></b></div><a class="btn p" href="#${last||first}">${last?'Reprendre':'Commencer'}</a><button class="btn o" id="relock">Fermer l'accès sur cet appareil</button>`:
-      `${LOCK}<h2>Formation réservée</h2><p>Accès complet pour 9 dollars, avec un échange Meet après chaque module et des évaluations surveillées. Entrez le mot de passe que je vous ai donné.</p>
-      <form id="unl"><input id="pw" type="password" autocomplete="off" placeholder="Mot de passe" aria-label="Mot de passe de la formation"><p class="err" id="err" aria-live="polite"></p><button class="btn p" style="width:100%;justify-content:center">Déverrouiller</button></form>
-      <p>Vous n'avez pas encore de mot de passe ? <a href="#demande-${id}" style="color:var(--acc);font-weight:700">Faites une demande d'accès.</a></p>`}</aside></div>`;
+    <aside class="lock">${open?`<h2>Votre accès est ouvert</h2><p>Vous avez terminé ${p} % de la formation.</p><div class="meter"><b style="width:${p}%"></b></div><a class="btn p" href="#${last||first}">${last?'Reprendre':'Commencer'}</a><a class="btn o" href="#compte">Mon espace</a>`:
+      (SES?`${LOCK}<h2>Pas encore d'accès</h2><p>Vous êtes connecté avec ${esc(SES.email)}, mais cette adresse n'a pas encore accès à cette formation.</p><p>Accès complet pour 9 dollars, avec un échange Meet après chaque module et des évaluations surveillées.</p><a class="btn p" href="#demande-${id}" style="justify-content:center">Demander un accès</a>`
+       :`${LOCK}<h2>Formation réservée</h2><p>Accès complet pour 9 dollars, avec un échange Meet après chaque module et des évaluations surveillées. Déjà inscrit ? Connectez-vous avec votre e-mail.</p><div id="lock-login"></div>
+      <p>Pas encore inscrit ? <a href="#demande-${id}" style="color:var(--acc);font-weight:700">Faites une demande d'accès.</a></p>`)}</aside></div>`;
   $('v-course').querySelectorAll('.pu>button').forEach(b=>b.onclick=()=>{const u=b.parentElement;u.classList.toggle('open');b.setAttribute('aria-expanded',u.classList.contains('open'))});
-  const f=$('unl');if(f)f.onsubmit=async e=>{e.preventDefault();const pw=$('pw').value.trim();if(!pw)return;$('err').textContent='Vérification…';
-    try{await unlock(id,pw);toast('Bienvenue ! Votre formation est ouverte.');burst();renderCourse(id);watch()}catch(x){$('err').textContent='Ce mot de passe ne correspond pas. Vérifiez-le et réessayez.';const l=f.closest('.lock');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}};
-  const r=$('relock');if(r)r.onclick=()=>{store.del('idan-key-'+id);delete CONTENT[id];renderCourse(id);watch()};
+  if($('lock-login'))loginBox($('lock-login'),()=>{renderCourse(id);watch()});
 }
 
 
@@ -803,7 +880,7 @@ function renderPage(tid){
    <div class="head"><span class="badge ${t.k}">${kindName[t.k]}</span><h1>${t.n?`<span>${esc(t.n)}</span>`:''}${esc(title)}</h1>
    <p>${esc(u.label)} · page ${ti+1} sur ${u.topics.length}</p><div class="pbar"><b style="width:0"></b></div></div>
    <article class="prose">${html!=null?((u.kind==='test'||u.kind==='exam')?meetBox(d,u,ti):'')+(t.k==='check'?'<p class="chk">Vérifiez vos connaissances. Faites l\'exercice sans regarder le cours, puis affichez le corrigé.</p>':'')+html:
-     `<div class="locked">${LOCK}<h3>Cette page fait partie de la formation complète</h3><p>Entrez votre mot de passe sur la page de la formation pour tout débloquer.</p><div class="cta" style="justify-content:center"><a class="btn p" href="#${id}">Entrer mon mot de passe</a><a class="btn o" href="#demande-${id}">Demander un accès</a></div></div>`}${html!=null&&!t.f&&u.kind==='module'?meetBox(d,u,ti):''}</article>
+     `<div class="locked">${LOCK}<h3>Cette page fait partie de la formation complète</h3><p>${SES?'Votre compte n\'a pas encore accès à cette formation.':'Connectez-vous avec votre e-mail pour tout débloquer.'}</p><div class="cta" style="justify-content:center">${SES?'':`<a class="btn p" href="#${id}">Me connecter</a>`}<a class="btn o" href="#demande-${id}">Demander un accès</a></div></div>`}${html!=null&&!t.f&&u.kind==='module'?meetBox(d,u,ti):''}</article>
    <div class="foot"><button id="prev" ${prev?'':'disabled'}>‹ Précédent${prev?`<span class="nt">${esc(prev.t.n||'')} ${esc(prev.t.k==='intro'?'Introduction':prev.t.t)}</span>`:''}</button>
    ${html!=null?`<button id="mark" class="${done[tid]?'done':''}">${done[tid]?'✓ Page terminée':'Marquer comme terminée'}</button>`:''}
    <button id="next" class="next" ${next?'':'disabled'}>Suivant ›${next?`<span class="nt">${esc(next.t.n||'')} ${esc(next.t.k==='intro'?next.u.label:next.t.t)}</span>`:''}</button></div>`;
@@ -812,8 +889,8 @@ function renderPage(tid){
   $('page').querySelectorAll('.plan').forEach(o=>o.style.setProperty('--n',u.num?`"${u.num}."`:'""'));
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('page').querySelector('.pbar b');if(b)b.style.width=((ti+1)/u.topics.length*100)+'%'}));
   $('prev').onclick=()=>prev&&(location.hash=prev.t.id);
-  $('next').onclick=()=>{if(html!=null){done[tid]=1;store.set(KEY,done);if(u.topics.every(x=>done[x.id])&&(!next||next.u!==u)){toast('Bravo, vous avez terminé : '+u.label+' !');burst()}}if(next)location.hash=next.t.id;else{renderSide(id,f);toast('Vous avez terminé la formation. Félicitations !');burst()}};
-  const m=$('mark');if(m)m.onclick=()=>{done[tid]?delete done[tid]:done[tid]=1;store.set(KEY,done);renderPage(tid)};
+  $('next').onclick=()=>{if(html!=null){done[tid]=1;store.set(KEY,done);syncProg(id);if(u.topics.every(x=>done[x.id])&&(!next||next.u!==u)){toast('Bravo, vous avez terminé : '+u.label+' !');burst()}}if(next)location.hash=next.t.id;else{renderSide(id,f);toast('Vous avez terminé la formation. Félicitations !');burst()}};
+  const m=$('mark');if(m)m.onclick=()=>{done[tid]?delete done[tid]:done[tid]=1;store.set(KEY,done);syncProg(id);renderPage(tid)};
   renderSide(id,f);store.set('last-'+id,tid);
 }
 
@@ -825,14 +902,9 @@ function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
 
 /* ---------- espace formateur ---------- */
 const BASE='https://dan1scott1.github.io/idan-academie/';
-function admText(){const v=i=>$(i).value.trim(),c=CAT.find(x=>x.short===v('a-form'))||CAT[0];
-  return `Bonjour ${v('a-nom')||''},\nMerci pour votre inscription à la formation « ${c.short} » sur iDan Académie.\nVoici votre lien : ${BASE}#${c.id}\nVotre mot de passe : ${v('a-pass')||'…'}\nOuvrez le lien, entrez le mot de passe, puis cliquez sur « Déverrouiller ».\nBonne formation !\nDan`.replace('Bonjour ,','Bonjour,')}
-function updAdm(){const t=admText();$('a-prev').textContent=t;$('a-wa').href='https://wa.me/'+$('a-tel').value.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}
-$('admf').addEventListener('input',updAdm);$('admf').addEventListener('submit',e=>e.preventDefault());
-$('a-copy').onclick=async()=>{try{await navigator.clipboard.writeText(admText());$('a-ok').textContent='Message copié.'}catch(e){$('a-ok').textContent='La copie a été refusée. Sélectionnez le message et copiez-le.'}};
-function renderAdmin(){$('a-form').innerHTML=CAT.map(x=>`<option>${esc(x.short)}</option>`).join('');
+function renderAdmin(){
   $('a-links').innerHTML=CAT.map(c=>`<p><b>${esc(c.short)}</b><br><span style="overflow-wrap:anywhere">${esc(BASE+'#'+c.id)}</span><br><button class="btn o" style="min-height:40px;padding:0 14px;margin-top:6px" data-l="${esc(BASE+'#'+c.id)}">Copier le lien</button></p>`).join('')+`<p><b>Demande d'accès</b><br><span style="overflow-wrap:anywhere">${BASE}#demande</span></p>`;
-  $('a-links').querySelectorAll('[data-l]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.l);b.textContent='Lien copié'}catch(e){b.textContent='Copie refusée'}});updAdm()}
+  $('a-links').querySelectorAll('[data-l]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.l);b.textContent='Lien copié'}catch(e){b.textContent='Copie refusée'}})}
 
 
 /* ---------- avis ---------- */
@@ -866,7 +938,7 @@ $('v-send').onclick=async()=>{const b=$('v-send'),out=$('v-err'),v=id=>$(id).val
   catch(e){b.disabled=false;b.textContent='Envoyer mon avis';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion et réessayez."}};
 
 /* ---------- routeur ---------- */
-const views=['accueil','formations','domaine','formateur','demande','avis','course','admin'];
+const views=['accueil','formations','domaine','formateur','demande','avis','compte','course','admin'];
 function show(v){views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));$('player').classList.toggle('on',v==='player');
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===v||(v==='player'||v==='course'||v==='domaine')&&a.dataset.r==='formations'));
   $('menu').classList.toggle('on',v==='player');$('side').classList.remove('show');$('menu').setAttribute('aria-expanded','false');
@@ -879,6 +951,7 @@ async function route(){
   else if(h==='reserver'){location.replace(meetHref('réservation depuis mon e-mail de bienvenue'));return}
   else if(h.startsWith('domaine-')){const k=domaines().find(x=>slugD(x)===h.slice(8));if(k){renderDomaine(k);show('domaine');title=k+' · iDan Académie'}else show('formations')}
   else if(h==='avis'){show('avis');title='Avis des apprenants · iDan Académie'}
+  else if(h==='compte'||h==='connexion'){show('compte');renderCompte();title=(SES?'Mon espace':'Connexion')+' · iDan Académie'}
   else if(h==='admin'){show('admin');renderAdmin();title='Espace formateur · iDan Académie'}
   else if(h==='demande'||h.startsWith('demande-')){show('demande');const cid=h.slice(8);if(cid&&CAT.some(c=>c.id===cid))$('r-form').value=CAT.find(c=>c.id===cid).short;updReq();title='Demander un accès · iDan Académie'}
   else{
@@ -901,7 +974,7 @@ $('menu').onclick=()=>{const s=$('side').classList.toggle('show');$('menu').setA
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey||!$('player').classList.contains('on'))return;if(e.key==='ArrowRight')$('next')?.click();if(e.key==='ArrowLeft')$('prev')?.click()});
 addEventListener('hashchange',route);
 
-fetch('data/catalog.json').then(r=>r.json()).then(c=>{CAT=c;$('r-form').innerHTML=CAT.map(x=>`<option>${esc(x.short)}</option>`).join('');renderCards();updReq();fillAvisForm();loadAvis();route()})
+fetch('data/catalog.json').then(r=>r.json()).then(c=>{CAT=c;$('r-form').innerHTML=CAT.map(x=>`<option>${esc(x.short)}</option>`).join('');renderCards();updReq();fillAvisForm();loadAvis();if(!SES)CAT.forEach(c=>store.del('idan-key-'+c.id));majNav();route();verifierSession()})
  .catch(()=>{document.querySelectorAll('.cards').forEach(el=>el.innerHTML='<p>Le catalogue n\'a pas pu être chargé. Rechargez la page.</p>')});
 }
 </script>
