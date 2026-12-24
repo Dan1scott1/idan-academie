@@ -123,6 +123,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}#view:focus{outline:none
 .chip.ok{background:light-dark(#e2f5ec,#0f3324);color:var(--ok)}
 .fcard h3{font-size:27px;margin:0}
 .fcard p{margin:0;color:var(--mute)}
+.fcard.soon{border-style:dashed}.fcard.soon .fhead{opacity:.85}
 .meter{height:9px;border-radius:6px;background:var(--line);overflow:hidden}
 .meter b{display:block;height:100%;background:var(--lum);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
 .fstats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--mute)}
@@ -601,11 +602,16 @@ function card(c){
    <div class="dots" aria-hidden="true">${c.units.map(u=>`<span title="${esc(u.l+' : '+u.t)}">${esc(u.n||u.l[0])}</span>`).join('')}</div>
    <div class="cta" style="margin-top:6px"><a class="btn p" href="#${open&&last?last:c.id}">${open?(last?'Reprendre':'Commencer'):'Découvrir la formation'}</a></div></div></article>`;
 }
+const BIENTOT=[{cat:'Foi chrétienne',texte:"Des formations pour grandir dans la foi chrétienne arrivent bientôt sur iDan Académie. Elles suivront la même méthode : des leçons claires, des exercices et un accompagnement personnel."}];
+function cardBientot(b){return `<article class="fcard rv soon" data-cat="${esc(b.cat)}" data-dom="${dom(b.cat)}"><div class="fhead"><b>${esc(b.cat)}</b>${signe(b.cat)}</div><div class="in"><div class="chips"><span class="chip n">Bientôt disponible</span></div>
+   <h3>${esc(b.cat)}</h3><p>${esc(b.texte)}</p><p>Vous voulez être prévenu de la sortie ? Écrivez-moi, je vous tiens au courant.</p>
+   <div class="cta" style="margin-top:6px"><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/21652423873?text=${encodeURIComponent('Bonjour Dan, prévenez-moi quand les formations '+b.cat+' seront disponibles.')}">Être prévenu</a></div></div></article>`}
 function renderCards(){
-  document.querySelectorAll('.cards').forEach(el=>el.innerHTML=CAT.map(card).join(''));
+  document.querySelectorAll('.cards').forEach(el=>el.innerHTML=CAT.map(card).join('')+(el.id==='cards-all'?BIENTOT.filter(b=>!CAT.some(c=>c.cat===b.cat)).map(cardBientot).join(''):''));
+  const soon=BIENTOT.filter(b=>!CAT.some(c=>c.cat===b.cat)).map(b=>b.cat);
   const cats=[...new Set(CAT.map(c=>c.cat))],fl=$('filters');
   if(fl){fl.style.display=cats.length>1?'':'none';
-    fl.innerHTML=[['','Tous les domaines',CAT.length],...cats.map(k=>[k,k,CAT.filter(c=>c.cat===k).length])].map(([k,l,n])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===''}">${esc(l)}<small>${n}</small></button>`).join('');
+    fl.innerHTML=[['','Tous les domaines',CAT.length],...cats.map(k=>[k,k,CAT.filter(c=>c.cat===k).length]),...soon.map(k=>[k,k,'bientôt'])].map(([k,l,n])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===''}">${esc(l)}<small>${n}</small></button>`).join('');
     fl.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
       $('cards-all').querySelectorAll('.fcard').forEach(a=>{a.style.display=!b.dataset.k||a.dataset.cat===b.dataset.k?'':'none';a.classList.add('in')})})}
   const pages=CAT.reduce((a,c)=>a+c.pages,0),ev=CAT.reduce((a,c)=>a+c.evals,0);
