@@ -123,6 +123,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}#view:focus{outline:none
 .chip.ok{background:light-dark(#e2f5ec,#0f3324);color:var(--ok)}
 .fcard h3{font-size:27px;margin:0}
 .fcard p{margin:0;color:var(--mute)}
+.dgroup{margin:0 0 46px}
+.dhead{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:0 0 14px;border-bottom:3px solid var(--dom)}
+.dhead svg{width:52px;height:52px;flex:none;border-radius:12px;background:var(--dom);padding:8px}
+.dhead h2{margin:0;font-size:30px}.dhead p{margin:2px 0 0;color:var(--mute);font-weight:600}
+.cards-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+#cards-all{display:block}
 .fcard.soon{border-style:dashed}.fcard.soon .fhead{opacity:.85}
 .meter{height:9px;border-radius:6px;background:var(--line);overflow:hidden}
 .meter b{display:block;height:100%;background:var(--lum);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
@@ -593,9 +599,11 @@ const SIGNE={
 const signe=k=>`<svg viewBox="12 8 78 84" aria-hidden="true"><path d="M12 8H48A42 42 0 0 1 48 92H12Z" fill="#fff"/><g style="fill:var(--dom)">${SIGNE[dom(k)]}</g></svg>`;
 
 /* ---------- accueil et catalogue ---------- */
+const OUTIL={word:['Word','#2b579a'],excel:['Excel','#1d6f42'],access:['Access','#a4373a'],powerpoint:['PowerPoint','#c43e1c'],outlook:['Outlook','#0a64ad']};
 function card(c){
   const p=pctOf(c),open=!!store.get('idan-key-'+c.id,null),last=store.get('last-'+c.id,null);
-  return `<article class="fcard rv" data-cat="${esc(c.cat)}" data-dom="${dom(c.cat)}"><div class="fhead"><b>${esc(c.cat)}</b>${signe(c.cat)}</div><div class="in"><div class="chips"><span class="chip n">${esc(c.level)}</span>${open?'<span class="chip ok">Accès ouvert</span>':'<span class="chip n">9 dollars tout compris</span>'}</div>
+  const o=OUTIL[c.id];
+  return `<article class="fcard rv" data-cat="${esc(c.cat)}" data-dom="${dom(c.cat)}"${o?` style="--dom:${o[1]}"`:''}><div class="fhead"><b>${esc(o?o[0]:c.cat)}</b>${signe(c.cat)}</div><div class="in"><div class="chips"><span class="chip n">${esc(c.level)}</span>${open?'<span class="chip ok">Accès ouvert</span>':'<span class="chip n">9 dollars tout compris</span>'}</div>
    <h3>${esc(c.short)}</h3><p>${esc(c.sub)}</p>
    <div class="fstats"><span><b>${c.modules}</b>${esc(c.unitLabel.toLowerCase())}s</span><span><b>${c.pages}</b>pages</span><span><b>${c.evals}</b>évaluation${c.evals>1?'s':''}</span></div>
    ${open?`<div class="meter"><b data-w="${p}"></b></div><small style="color:var(--mute)">${p} % terminé</small>`:''}
@@ -607,13 +615,17 @@ function cardBientot(b){return `<article class="fcard rv soon" data-cat="${esc(b
    <h3>${esc(b.cat)}</h3><p>${esc(b.texte)}</p><p>Vous voulez être prévenu de la sortie ? Écrivez-moi, je vous tiens au courant.</p>
    <div class="cta" style="margin-top:6px"><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/21652423873?text=${encodeURIComponent('Bonjour Dan, prévenez-moi quand les formations '+b.cat+' seront disponibles.')}">Être prévenu</a></div></div></article>`}
 function renderCards(){
-  document.querySelectorAll('.cards').forEach(el=>el.innerHTML=CAT.map(card).join('')+(el.id==='cards-all'?BIENTOT.filter(b=>!CAT.some(c=>c.cat===b.cat)).map(cardBientot).join(''):''));
+  document.querySelectorAll('.cards').forEach(el=>{if(el.id!=='cards-all')el.innerHTML=CAT.map(card).join('')});
+  const ORDRE=['Bureautique','Langues','Web et programmation','Foi chrétienne'];
+  const groupes=[...new Set([...ORDRE,...CAT.map(c=>c.cat)])].filter(k=>CAT.some(c=>c.cat===k)||BIENTOT.some(b=>b.cat===k));
+  $('cards-all').innerHTML=groupes.map(k=>{const RANG=['word','excel','powerpoint','access','outlook'],r=c=>{const i=RANG.indexOf(c.id);return i<0?99:i};const L=CAT.filter(c=>c.cat===k).sort((x,y)=>r(x)-r(y)),b=BIENTOT.find(x=>x.cat===k);
+    return `<section class="dgroup" data-cat="${esc(k)}" data-dom="${dom(k)}"><div class="dhead">${signe(k)}<div><h2>${esc(k)}</h2><p>${L.length?L.length+' formation'+(L.length>1?'s':''):'Bientôt disponible'}</p></div></div><div class="grid cards-g">${L.length?L.map(card).join(''):cardBientot(b)}</div></section>`}).join('');
   const soon=BIENTOT.filter(b=>!CAT.some(c=>c.cat===b.cat)).map(b=>b.cat);
   const cats=[...new Set(CAT.map(c=>c.cat))],fl=$('filters');
   if(fl){fl.style.display=cats.length>1?'':'none';
     fl.innerHTML=[['','Tous les domaines',CAT.length],...cats.map(k=>[k,k,CAT.filter(c=>c.cat===k).length]),...soon.map(k=>[k,k,'bientôt'])].map(([k,l,n])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===''}">${esc(l)}<small>${n}</small></button>`).join('');
     fl.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-      $('cards-all').querySelectorAll('.fcard').forEach(a=>{a.style.display=!b.dataset.k||a.dataset.cat===b.dataset.k?'':'none';a.classList.add('in')})})}
+      $('cards-all').querySelectorAll('.dgroup').forEach(g=>{g.style.display=!b.dataset.k||g.dataset.cat===b.dataset.k?'':'none';g.querySelectorAll('.rv').forEach(a=>a.classList.add('in'))})})}
   const pages=CAT.reduce((a,c)=>a+c.pages,0),ev=CAT.reduce((a,c)=>a+c.evals,0);
   $('nums').innerHTML=[[CAT.length,'formations en ligne'],[pages,'pages de cours'],[ev,'tests et examens corrigés'],[25,'apprenants formés']].map(([n,l])=>`<div class="rv"><b data-c="${n}">0</b><span>${l}</span></div>`).join('');
   watch();
