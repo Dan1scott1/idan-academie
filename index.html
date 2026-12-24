@@ -128,6 +128,22 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}#view:focus{outline:none
 .dhead svg{width:52px;height:52px;flex:none;border-radius:12px;background:var(--dom);padding:8px}
 .dhead h2{margin:0;font-size:30px}.dhead p{margin:2px 0 0;color:var(--mute);font-weight:600}
 .cards-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.dtile{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+.dtile:hover{transform:translateY(-6px);box-shadow:0 18px 40px #0006}
+.dtile:focus-visible{outline:3px solid var(--lum);outline-offset:3px}
+.dtile .dt-top{background:var(--dom);padding:22px 22px 0;display:flex;justify-content:space-between;align-items:flex-end;min-height:150px}
+.dtile .dt-top b{color:#fff;font:800 15px "Gabarito",sans-serif;letter-spacing:.4px;text-transform:uppercase;align-self:flex-start}
+.dtile .dt-top svg{width:110px;height:118px;margin-bottom:-2px}
+.dtile .dt-in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.dtile h3{margin:0;font-size:28px}.dtile p{margin:0;color:var(--mute)}
+.dtile .tools{display:flex;flex-wrap:wrap;gap:8px}
+.dtile .tools span{font-size:14px;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--t,var(--dom));color:#fff}
+.dtile .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;padding-top:8px;border-top:1px solid var(--line)}
+.dtile .go i{font-style:normal;color:var(--acc);transition:transform .3s}.dtile:hover .go i{transform:translateX(5px)}
+.dtile.soon{border-style:dashed}
+.dphead{background:var(--dom)!important}.dphead .crumbs{font-weight:600;margin:0 0 10px}.dphead .crumbs a{color:#fff}
+.dphead .dpt{display:flex;align-items:center;gap:20px}.dphead svg{width:84px;height:90px;flex:none}
 #cards-all{display:block}
 .fcard.soon{border-style:dashed}.fcard.soon .fhead{opacity:.85}
 .meter{height:9px;border-radius:6px;background:var(--line);overflow:hidden}
@@ -207,9 +223,9 @@ footer a{color:#fff}
   <div class="wrap"><div class="nums" id="nums"></div></div>
 
   <section class="sec wrap" id="formations-home">
-    <h2 class="rv">Les formations disponibles</h2>
-    <p class="lead rv">Chaque formation a son propre accès. Une fois votre mot de passe reçu, vous suivez le circuit complet, module par module.</p>
-    <div class="grid cards"></div>
+    <h2 class="rv">Nos domaines de formation</h2>
+    <p class="lead rv">Choisissez un domaine pour découvrir ses formations. Chaque formation a son propre accès, et vous suivez le circuit complet, module par module.</p>
+    <div class="dtiles" id="tiles-home"></div>
   </section>
 
   <section class="sec wrap" id="offre">
@@ -269,8 +285,13 @@ footer a{color:#fff}
 .filters small{opacity:.75;margin-inline-start:4px}
 </style>
 <section class="v" id="v-formations">
-  <div class="phead"><div class="wrap"><h1>Toutes les formations</h1><p>Chaque parcours va du niveau débutant au niveau expert. Le catalogue s'agrandit régulièrement, dans de nouveaux domaines.</p></div></div>
-  <section class="sec wrap"><div class="filters" id="filters" role="group" aria-label="Filtrer par domaine"></div><div class="grid cards" id="cards-all"></div></section>
+  <div class="phead"><div class="wrap"><h1>Nos domaines de formation</h1><p>Choisissez un domaine pour voir ses formations. Chaque parcours va du niveau débutant au niveau expert.</p></div></div>
+  <section class="sec wrap"><div class="dtiles" id="tiles-all"></div></section>
+</section>
+<section class="v" id="v-domaine">
+  <div class="phead dphead" id="dom-head"></div>
+  <section class="sec wrap"><div class="cards-g" id="dom-cards"></div>
+    <p style="margin-top:30px"><a class="btn o" href="#formations">‹ Tous les domaines</a></p></section>
 </section>
 
 <!-- ====== FORMATEUR ====== -->
@@ -614,8 +635,29 @@ const BIENTOT=[{cat:'Foi chrétienne',texte:"Des formations pour grandir dans la
 function cardBientot(b){return `<article class="fcard rv soon" data-cat="${esc(b.cat)}" data-dom="${dom(b.cat)}"><div class="fhead"><b>${esc(b.cat)}</b>${signe(b.cat)}</div><div class="in"><div class="chips"><span class="chip n">Bientôt disponible</span></div>
    <h3>${esc(b.cat)}</h3><p>${esc(b.texte)}</p><p>Vous voulez être prévenu de la sortie ? Écrivez-moi, je vous tiens au courant.</p>
    <div class="cta" style="margin-top:6px"><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/21652423873?text=${encodeURIComponent('Bonjour Dan, prévenez-moi quand les formations '+b.cat+' seront disponibles.')}">Être prévenu</a></div></div></article>`}
+const DOMS={'Bureautique':['bureautique','Les logiciels du bureau, du premier clic jusqu\'au niveau expert.'],
+ 'Langues':['langues','Pour comprendre, parler, lire et écrire une nouvelle langue.'],
+ 'Web et programmation':['programmation','Pour apprendre à coder et créer vos propres outils.'],
+ 'Foi chrétienne':['foi','Pour grandir dans la foi, pas à pas.']};
+const ORDRE_D=['Bureautique','Langues','Web et programmation','Foi chrétienne'];
+const RANG=['word','excel','powerpoint','access','outlook'],rang=c=>{const i=RANG.indexOf(c.id);return i<0?99:i};
+const slugD=k=>(DOMS[k]||[k.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-')])[0];
+const domaines=()=>[...new Set([...ORDRE_D,...CAT.map(c=>c.cat)])].filter(k=>CAT.some(c=>c.cat===k)||BIENTOT.some(b=>b.cat===k));
+function tile(k){const L=CAT.filter(c=>c.cat===k).sort((x,y)=>rang(x)-rang(y)),soon=!L.length;
+  return `<a class="dtile rv${soon?' soon':''}" href="#domaine-${slugD(k)}" data-dom="${dom(k)}"><div class="dt-top"><b>${soon?'Bientôt':L.length+' formation'+(L.length>1?'s':'')}</b>${signe(k)}</div>
+  <div class="dt-in"><h3>${esc(k)}</h3><p>${esc((DOMS[k]||['',''])[1])}</p>
+  ${L.length?`<div class="tools">${L.map(c=>{const o=OUTIL[c.id];return `<span${o?` style="--t:${o[1]}"`:''}>${esc(o?o[0]:c.short)}</span>`}).join('')}</div>`:''}
+  <div class="go"><span>${soon?'Bientôt disponible':'Voir les formations'}</span><i>→</i></div></div></a>`}
+function renderDomaine(k){const L=CAT.filter(c=>c.cat===k).sort((x,y)=>rang(x)-rang(y)),b=BIENTOT.find(x=>x.cat===k);
+  const h=$('dom-head');h.dataset.dom=dom(k);
+  h.innerHTML=`<div class="wrap"><p class="crumbs"><a href="#formations">Formations</a> › ${esc(k)}</p><div class="dpt">${signe(k)}<div><h1>${esc(k)}</h1><p>${esc((DOMS[k]||['',''])[1])} ${L.length?L.length+' formation'+(L.length>1?'s':'')+' disponible'+(L.length>1?'s':'')+'.':'Les premières formations arrivent bientôt.'}</p></div></div></div>`;
+  $('dom-cards').innerHTML=L.length?L.map(card).join(''):(b?cardBientot(b):'');
+  $('dom-cards').querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+  $('dom-cards').querySelectorAll('[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');
+}
 function renderCards(){
-  document.querySelectorAll('.cards').forEach(el=>{if(el.id!=='cards-all')el.innerHTML=CAT.map(card).join('')});
+  ['tiles-home','tiles-all'].forEach(i=>{if($(i))$(i).innerHTML=domaines().map(tile).join('')});
+  if(!$('cards-all')){}else{
   const ORDRE=['Bureautique','Langues','Web et programmation','Foi chrétienne'];
   const groupes=[...new Set([...ORDRE,...CAT.map(c=>c.cat)])].filter(k=>CAT.some(c=>c.cat===k)||BIENTOT.some(b=>b.cat===k));
   $('cards-all').innerHTML=groupes.map(k=>{const RANG=['word','excel','powerpoint','access','outlook'],r=c=>{const i=RANG.indexOf(c.id);return i<0?99:i};const L=CAT.filter(c=>c.cat===k).sort((x,y)=>r(x)-r(y)),b=BIENTOT.find(x=>x.cat===k);
@@ -625,7 +667,7 @@ function renderCards(){
   if(fl){fl.style.display=cats.length>1?'':'none';
     fl.innerHTML=[['','Tous les domaines',CAT.length],...cats.map(k=>[k,k,CAT.filter(c=>c.cat===k).length]),...soon.map(k=>[k,k,'bientôt'])].map(([k,l,n])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===''}">${esc(l)}<small>${n}</small></button>`).join('');
     fl.querySelectorAll('button').forEach(b=>b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-      $('cards-all').querySelectorAll('.dgroup').forEach(g=>{g.style.display=!b.dataset.k||g.dataset.cat===b.dataset.k?'':'none';g.querySelectorAll('.rv').forEach(a=>a.classList.add('in'))})})}
+      $('cards-all').querySelectorAll('.dgroup').forEach(g=>{g.style.display=!b.dataset.k||g.dataset.cat===b.dataset.k?'':'none';g.querySelectorAll('.rv').forEach(a=>a.classList.add('in'))})})}}
   const pages=CAT.reduce((a,c)=>a+c.pages,0),ev=CAT.reduce((a,c)=>a+c.evals,0);
   $('nums').innerHTML=[[CAT.length,'formations en ligne'],[pages,'pages de cours'],[ev,'tests et examens corrigés'],[25,'apprenants formés']].map(([n,l])=>`<div class="rv"><b data-c="${n}">0</b><span>${l}</span></div>`).join('');
   watch();
@@ -704,7 +746,7 @@ function renderPage(tid){
   const f=flat[tid],id=f.c,d=DATA[id],u=f.u,t=f.t,ids=order[id],i=ids.indexOf(tid),prev=flat[ids[i-1]],next=flat[ids[i+1]],ti=u.topics.indexOf(t);
   const html=t.f?d.free[tid]:CONTENT[id]?.[tid];
   const title=t.k==='intro'?u.title:t.t;$('player').dataset.dom=dom(d.cat);
-  $('page').innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a>›<a href="#${id}">${esc(d.short)}</a>›<span>${esc(u.label)}</span></div>
+  $('page').innerHTML=`<div class="crumb"><a href="#domaine-${slugD(CAT.find(c=>c.id===id)?.cat||'')}">${esc(CAT.find(c=>c.id===id)?.cat||'Formations')}</a>›<a href="#${id}">${esc(d.short)}</a>›<span>${esc(u.label)}</span></div>
    <div class="head"><span class="badge ${t.k}">${kindName[t.k]}</span><h1>${t.n?`<span>${esc(t.n)}</span>`:''}${esc(title)}</h1>
    <p>${esc(u.label)} · page ${ti+1} sur ${u.topics.length}</p><div class="pbar"><b style="width:0"></b></div></div>
    <article class="prose">${html!=null?((u.kind==='test'||u.kind==='exam')?meetBox(d,u,ti):'')+(t.k==='check'?'<p class="chk">Vérifiez vos connaissances. Faites l\'exercice sans regarder le cours, puis affichez le corrigé.</p>':'')+html:
@@ -771,9 +813,9 @@ $('v-send').onclick=async()=>{const b=$('v-send'),out=$('v-err'),v=id=>$(id).val
   catch(e){b.disabled=false;b.textContent='Envoyer mon avis';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion et réessayez."}};
 
 /* ---------- routeur ---------- */
-const views=['accueil','formations','formateur','demande','avis','course','admin'];
+const views=['accueil','formations','domaine','formateur','demande','avis','course','admin'];
 function show(v){views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));$('player').classList.toggle('on',v==='player');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===v||(v==='player'||v==='course')&&a.dataset.r==='formations'));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===v||(v==='player'||v==='course'||v==='domaine')&&a.dataset.r==='formations'));
   $('menu').classList.toggle('on',v==='player');$('side').classList.remove('show');$('menu').setAttribute('aria-expanded','false');
   document.querySelector('footer').style.display=v==='player'?'none':'';
 }
@@ -782,6 +824,7 @@ async function route(){
   let title='iDan Académie';
   if(['accueil','formations','formateur'].includes(h)){show(h);if(h==='formateur')title='Le formateur · iDan Académie'}
   else if(h==='reserver'){location.replace(meetHref('réservation depuis mon e-mail de bienvenue'));return}
+  else if(h.startsWith('domaine-')){const k=domaines().find(x=>slugD(x)===h.slice(8));if(k){renderDomaine(k);show('domaine');title=k+' · iDan Académie'}else show('formations')}
   else if(h==='avis'){show('avis');title='Avis des apprenants · iDan Académie'}
   else if(h==='admin'){show('admin');renderAdmin();title='Espace formateur · iDan Académie'}
   else if(h==='demande'||h.startsWith('demande-')){show('demande');const cid=h.slice(8);if(cid&&CAT.some(c=>c.id===cid))$('r-form').value=CAT.find(c=>c.id===cid).short;updReq();title='Demander un accès · iDan Académie'}
