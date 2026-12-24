@@ -4,52 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iDan Académie</title>
-<meta name="claude:search" content="iDan Académie est la plateforme de formations en ligne de Dan Ilunga, formateur à Kinshasa, ouverte à tous les domaines utiles pour le travail et pour la vie. On y parcourt un catalogue de formations du niveau débutant au niveau expert, on déverrouille une formation avec un mot de passe, puis on suit des pages numérotées avec exercices, corrigés et progression. Bleu nuit et magenta, animations douces, comme une académie en ligne de type NetAcad.">
+<meta name="claude:search" content="iDan Académie est la plateforme de formations en ligne de Dan Ilunga, formateur à Kinshasa, ouverte à tous les domaines utiles pour le travail et pour la vie. On y parcourt un catalogue de formations du niveau débutant au niveau expert, on déverrouille une formation avec un mot de passe, puis on suit des pages numérotées avec exercices, corrigés et progression. Bleu nuit et magenta, un D en forme de porte ouverte, une couleur par domaine, comme une académie en ligne de type NetAcad.">
+<meta name="description" content="Des formations en ligne avec Dan Ilunga, du niveau débutant au niveau expert, avec un vrai accompagnement.">
+<meta name="theme-color" content="#0B1A52">
+<meta property="og:title" content="iDan Académie">
+<meta property="og:description" content="Apprenez à votre rythme, du niveau débutant au niveau expert.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dan1scott1.github.io/idan-academie/">
+<meta property="og:image" content="https://dan1scott1.github.io/idan-academie/marque/partage.png">
+<link rel="icon" type="image/svg+xml" href="marque/icone-application.svg">
+<link rel="apple-touch-icon" href="marque/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#060d22);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#121a2e,#e8ecf6);--mute:light-dark(#5a6478,#9aa6c2);--line:light-dark(#d9deea,#243259);--band:#0b1f4b;--band2:light-dark(#13306d,#0b1f4b);--acc:#e0115f;--acc2:#ff4d8d;--sky:#3d7bff;--acc-soft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0b7a4b,#4fd39a);--chk:light-dark(#fff6e0,#2c2410);--chk-ink:light-dark(#7a5300,#f2c55c);--shadow:0 14px 40px light-dark(#0b1f4b22,#0008)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#fff,#071033);--panel:light-dark(#fff,#0f2163);--ink:light-dark(#0b1a52,#f1f3fc);--mute:light-dark(#4d567c,#b4bde4);--line:light-dark(#d5d9ea,#2a3d86);--band:#0b1a52;--band2:#16307f;--acc:light-dark(#c2124f,#ff86ab);--lum:#e0115f;--nuit:#050b26;--sur:#fff;--acc-soft:light-dark(#fde8ef,#2c1a5a);--ok:light-dark(#0b6e49,#6fd9b0);--chk:light-dark(#fff0d9,#3a2340);--chk-ink:light-dark(#7a4300,#ffc98a);--dom:var(--lum);--trait:light-dark(#0b1a52,#f1f3fc)}
+[data-dom=bureau]{--dom:#1b45a8}[data-dom=langues]{--dom:#9a3412}[data-dom=web]{--dom:#0b6b50}[data-dom=foi]{--dom:#5b2a9d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em}
+h1,h2,h3,.disp{font-family:Gabarito,system-ui,sans-serif;line-height:1.06;letter-spacing:-.005em;text-wrap:balance}
 a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+:focus-visible{outline:3px solid var(--lum);outline-offset:2px}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}#view:focus{outline:none}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;border:0;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
-.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 10px 26px #e0115f55}.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 34px #e0115f77}
-.btn.g{background:#ffffff1a;color:#fff;border:1px solid #ffffff40}.btn.g:hover{background:#ffffff2e}
-.btn.o{background:var(--panel);color:var(--ink);border:2px solid var(--line)}.btn.o:hover{border-color:var(--acc)}
+.btn.p{background:var(--lum);color:var(--sur)}.btn.p:hover{background:#c40e52}
+.btn.g{background:none;color:#fff;border:2px solid #ffffff80}.btn.g:hover{border-color:#fff;background:#ffffff14}
+.btn.o{background:var(--panel);color:var(--ink);border:2px solid var(--line)}.btn.o:hover{border-color:var(--trait)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:14px;padding:0 18px;color:#fff;background:#0b1f4bf0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 20px "Red Hat Display";white-space:nowrap}
-.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 6px 18px #e0115f66}
-.logo b{color:#f58ab1;font-weight:900}
+.top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:14px;padding:0 max(18px,calc(50% - 582px));color:#fff;background:var(--band)}
+.logo{display:flex;align-items:center;flex:none;text-decoration:none}.logo svg{height:38px;width:auto;display:block}.logo .lg-sym{display:none}
+
+
 .top nav{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto}
-.top nav a{text-decoration:none;padding:9px 13px;border-radius:9px;font-weight:500;white-space:nowrap;color:#cfd8f3;transition:background .2s}
-.top nav a:hover{background:#ffffff14}.top nav a[aria-current]{background:#ffffff22;color:#fff}
+.top nav a{text-decoration:none;padding:9px 13px;border-radius:9px;font-weight:500;white-space:nowrap;color:#d9ddf7;transition:background .2s}
+.top nav a:hover{background:#ffffff14}.top nav a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 -3px var(--lum);border-radius:0}
 .top nav .sm{display:none}
 #menu{display:none;background:#ffffff1f;border:0;color:#fff;border-radius:9px;min-height:44px;padding:0 14px;font-weight:700}
 @media(max-width:899px){#menu.on{display:block}}
-@media(max-width:640px){.top{gap:6px;padding:0 10px}.top nav a{padding:8px 9px;font-size:14px}.top nav a.opt{display:none}.top nav .lg{display:none}.top nav .sm{display:inline}.logo span{display:none}}
+.nav-foot{display:none}
+#burger{display:none;width:46px;height:44px;border:0;border-radius:10px;background:#ffffff14;cursor:pointer;flex:none;position:relative}
+#burger span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+#burger span:nth-child(1){top:14px}#burger span:nth-child(2){top:21px}#burger span:nth-child(3){top:28px}
+#burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger[aria-expanded=true] span:nth-child(2){opacity:0}
+#burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#scrim{position:fixed;inset:64px 0 0 0;background:#050b26b3;z-index:28}
+@media(max-width:899px){
+  .top{gap:8px}
+  #burger{display:block;margin-inline-start:auto}
+  #menu.on{margin-inline-start:auto}#menu.on+#burger{margin-inline-start:0}
+  .top nav{position:fixed;top:64px;right:0;bottom:0;width:min(320px,86vw);margin:0;z-index:29;flex-direction:column;gap:4px;padding:22px 18px 28px;background:var(--band);border-inline-start:1px solid #ffffff1f;overflow-y:auto;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+  .top nav.show{transform:none;visibility:visible}
+  .top nav a{font-size:17px;padding:14px 16px;border-radius:12px}
+  .top nav a[aria-current]{box-shadow:inset 4px 0 var(--lum);border-radius:0 12px 12px 0;background:#ffffff0f}
+  .top nav a.opt{display:block}
+  .top nav .lg{display:inline}.top nav .sm{display:none}
+  .top nav a.nav-cta{margin-top:12px;background:var(--lum);color:#fff;font-weight:700;text-align:center;box-shadow:none;border-radius:12px}
+  .nav-foot{display:grid;gap:4px;margin-top:auto;padding-top:22px;border-top:1px solid #ffffff1f;font-size:14px;color:#b4bde4}
+  .nav-foot p{margin:0 0 4px}.nav-foot a{padding:4px 0!important;font-size:14px!important;color:#d9ddf7}
+}
+@media(max-width:640px){.top{padding:0 10px}.logo .lg-full{display:none}.logo .lg-sym{display:block}}
 </style>
 <header class="top">
-  <a class="logo" href="#accueil"><i>iD</i><span>iDan <b>Académie</b></span></a>
+  <a class="logo" href="#accueil" aria-label="iDan Académie"><svg class="lg-full" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 637 100"><path d="M12 8H48A42 42 0 0 1 51 91.9V57A11 11 0 0 0 29 57V92H12Z" fill="#FFFFFF"/><circle cx="40" cy="30" r="10.5" fill="#E0115F"/><path d="M123 78H109.9V38.8H123ZM131 78V23.5H150.4Q159 23.5 165.2 26.8Q171.4 30 174.6 36.1Q177.9 42.2 177.9 50.7Q177.9 59.4 174.6 65.4Q171.3 71.5 165.1 74.8Q159 78 150.3 78ZM143.9 70.8 138.6 65.4H149.4Q154.1 65.4 157.5 64Q160.9 62.5 162.8 59.2Q164.6 55.9 164.6 50.7Q164.6 45.6 162.8 42.4Q161 39.1 157.6 37.6Q154.2 36.1 149.5 36.1H138L143.9 32.5ZM195 79Q190.8 79 187.6 77.4Q184.4 75.8 182.6 72.8Q180.8 69.8 180.8 65.9Q180.8 61.8 182.8 58.8Q184.7 55.9 188 54.4Q191.2 52.8 195.1 52.8Q201 52.8 204.6 55.5Q208.3 58.2 209.4 63.4L204.2 62.2V53.3Q204.2 51.3 202.7 49.8Q201.3 48.4 198.2 48.4Q196.1 48.4 193.3 49Q190.5 49.5 187.4 51L183.7 41.8Q187.2 40.1 191.4 38.9Q195.7 37.8 200.2 37.8Q205.8 37.8 209.6 39.8Q213.4 41.8 215.3 45.4Q217.2 49 217.2 54V78H206.3L203.8 70.2L209.4 68.5Q208.2 73.4 204.7 76.2Q201.1 79 195 79ZM199.4 70.2Q201.6 70.2 203 69Q204.3 67.8 204.3 65.9Q204.3 64.1 203 62.9Q201.6 61.7 199.4 61.7Q197 61.7 195.6 62.9Q194.3 64.1 194.3 65.9Q194.3 67.8 195.6 69Q197 70.2 199.4 70.2ZM248.8 37.8Q252.7 37.8 255.2 39.1Q257.7 40.5 259 42.8Q260.4 45 260.9 47.9Q261.4 50.8 261.4 53.9V78H248.5V55.4Q248.5 52.4 247.5 51.4Q246.6 50.5 244.7 50.5Q243.4 50.5 241.8 51Q240.3 51.5 238.8 52.5Q237.4 53.5 235.9 54.9L233.1 48.4H237.1V78H224.2V38.8H233.8L236.3 46.9L231.6 46.4Q233.6 44.2 236.3 42.2Q239 40.2 242.1 39Q245.3 37.8 248.8 37.8ZM292.8 57.5H320.9V66.2H292.8ZM282 78 301.4 23.5H313L332.1 78H322.6L306.1 29.9H308.3L291.4 78ZM355.5 78.9Q349.5 78.9 345.1 76.2Q340.6 73.6 338.2 69Q335.8 64.5 335.8 58.5Q335.8 52.5 338.2 47.9Q340.6 43.3 345.1 40.7Q349.5 38.1 355.5 38.1Q361.5 38.1 366.2 41.2Q370.9 44.3 373 49.5L364.3 53.3Q363.1 50.2 360.8 48.6Q358.5 47 355.4 47Q351 47 348.1 50Q345.2 53 345.2 58.5Q345.2 63.8 348.1 66.9Q351 69.9 355.4 69.9Q358.5 69.9 360.8 68.3Q363.1 66.7 364.3 63.7L373 67.4Q370.8 72.6 366.1 75.7Q361.4 78.9 355.5 78.9ZM391 79.1Q386.6 79.1 383.3 77.5Q380.1 75.8 378.3 72.9Q376.6 69.9 376.6 65.8Q376.6 61.8 378.4 58.9Q380.2 55.9 383.4 54.2Q386.7 52.5 391 52.5Q396.7 52.5 400.2 55Q403.7 57.6 405 62.2L400.3 61.9V52.2Q400.3 49.8 398.7 47.9Q397 46 393.1 46Q390.9 46 388.2 46.5Q385.4 47 382.6 48.4L379.8 41.5Q383.1 39.8 386.8 39Q390.6 38.1 394.2 38.1Q399.4 38.1 402.8 40Q406.2 41.8 407.9 45Q409.6 48.2 409.6 52.4V78H402.5L400.4 70.7L405 69.4Q403.6 74.2 400 76.6Q396.3 79.1 391 79.1ZM393.2 71.5Q396.4 71.5 398.4 70Q400.3 68.5 400.3 65.8Q400.3 63 398.4 61.6Q396.4 60.1 393.2 60.1Q390 60.1 388 61.6Q386.1 63 386.1 65.8Q386.1 68.5 388 70Q390 71.5 393.2 71.5ZM434.4 78.9Q429.1 78.9 425 76.3Q421 73.7 418.7 69.1Q416.4 64.5 416.4 58.4Q416.4 52.3 418.7 47.8Q421 43.2 425 40.6Q429.1 38.1 434.5 38.1Q439.7 38.1 443.6 40.5Q447.4 43 449.6 47.6Q451.8 52.2 451.8 58.4Q451.8 64.6 449.6 69.2Q447.4 73.8 443.5 76.3Q439.6 78.9 434.4 78.9ZM436 70.6Q440.5 70.6 443.2 67.2Q446 63.9 446 58.5Q446 53 443.2 49.7Q440.5 46.4 436 46.4Q431.5 46.4 428.7 49.7Q425.8 53 425.8 58.4Q425.8 63.8 428.7 67.2Q431.5 70.6 436 70.6ZM447.8 78 445.6 69.4H446.3V48.6H445.6V23.5H454.9V78ZM481.3 78.8Q475.5 78.8 471.2 76.3Q466.9 73.8 464.4 69.2Q462 64.6 462 58.6Q462 52.4 464.4 47.8Q466.9 43.2 471.2 40.6Q475.5 38.1 481.3 38.1Q487.1 38.1 491.5 40.7Q495.8 43.3 498.2 47.9Q500.6 52.5 500.6 58.5Q500.6 59.2 500.6 59.9Q500.6 60.6 500.5 61.2H470.2V53.8H493.6L491.7 58Q491.7 52.5 489.1 49Q486.6 45.4 481.4 45.4Q476.6 45.4 473.9 48.4Q471.1 51.3 471.1 56.1V60.3Q471.1 65.3 473.9 68.2Q476.6 71.1 481.5 71.1Q485.9 71.1 488.4 69.3Q490.8 67.4 492.6 64.7L499.2 68.7Q496.6 73.7 492.2 76.2Q487.8 78.8 481.3 78.8ZM480.7 33.7 476.2 29 488.6 17.6 493.2 22.2ZM507.6 78V39H514.6L516.5 46.1L513.8 46.2Q515.9 43.7 518.4 41.9Q520.8 40.1 523.6 39.1Q526.5 38.1 529.5 38.1Q533.6 38.1 536 39.4Q538.4 40.8 539.6 43.2Q540.7 45.5 541.1 48.4Q541.4 51.4 541.4 54.5V78H532.2V53.7Q532.2 49.8 530.5 48.4Q528.9 47.1 526.6 47.1Q523.4 47.1 520.3 49.1Q517.3 51.1 515.6 54.1L514.9 49H516.9V78ZM556.7 78V53.7Q556.7 49.8 555.1 48.4Q553.4 47.1 551.2 47.1Q547.9 47.1 544.9 49.1Q541.8 51.1 540.2 54.1L538.4 46.2Q540.5 43.7 542.9 41.9Q545.4 40.1 548.2 39.1Q551 38.1 554.1 38.1Q558.2 38.1 560.6 39.4Q563 40.8 564.1 43.2Q565.3 45.5 565.6 48.4Q566 51.4 566 54.5V78ZM584.6 78H575.4V39H584.6ZM574.2 26.8Q574.2 24.2 575.7 22.6Q577.3 21 580 21Q582.6 21 584.2 22.6Q585.8 24.2 585.8 26.8Q585.8 29.4 584.2 31Q582.6 32.6 580 32.6Q577.3 32.6 575.7 31Q574.2 29.4 574.2 26.8ZM611.3 78.8Q605.5 78.8 601.2 76.3Q596.9 73.8 594.4 69.2Q592 64.6 592 58.6Q592 52.4 594.4 47.8Q596.9 43.2 601.2 40.6Q605.5 38.1 611.3 38.1Q617.1 38.1 621.5 40.7Q625.8 43.3 628.2 47.9Q630.6 52.5 630.6 58.5Q630.6 59.2 630.6 59.9Q630.6 60.6 630.5 61.2H600.2V53.8H623.6L621.7 58Q621.7 52.5 619.1 49Q616.6 45.4 611.4 45.4Q606.6 45.4 603.9 48.4Q601.1 51.3 601.1 56.1V60.3Q601.1 65.3 603.9 68.2Q606.6 71.1 611.5 71.1Q615.9 71.1 618.4 69.3Q620.8 67.4 622.6 64.7L629.2 68.7Q626.6 73.7 622.2 76.2Q617.8 78.8 611.3 78.8Z" fill="#FFFFFF"/><circle cx="116.4" cy="26.8" r="7.9" fill="#E0115F"/></svg><svg class="lg-sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M12 8H48A42 42 0 0 1 51 91.9V57A11 11 0 0 0 29 57V92H12Z" fill="#FFFFFF"/><circle cx="40" cy="30" r="10.5" fill="#E0115F"/></svg></a>
   <nav id="tabs">
     <a href="#accueil" data-r="accueil" class="opt">Accueil</a>
     <a href="#formations" data-r="formations">Formations</a>
     <a href="#formateur" data-r="formateur">Le formateur</a>
     <a href="#avis" data-r="avis">Avis</a>
-    <a href="#demande" data-r="demande"><span class="lg">Demander un accès</span><span class="sm">Accès</span></a>
+    <a href="#demande" data-r="demande" class="nav-cta"><span class="lg">Demander un accès</span><span class="sm">Accès</span></a>
+    <div class="nav-foot"><p>Une question ?</p><a href="https://wa.me/21652423873">WhatsApp : +216 52 423 873</a><a href="mailto:ilungadaan@gmail.com">ilungadaan@gmail.com</a></div>
   </nav>
   <button id="menu" aria-expanded="false" aria-controls="side">Sommaire</button>
+  <button id="burger" aria-expanded="false" aria-controls="tabs" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  <div id="scrim" hidden></div>
 </header>
 
 <main id="view" tabindex="-1">
@@ -57,93 +91,83 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}#view:focus{outline:none
 <!-- ====== ACCUEIL ====== -->
 <style>
 .v{display:none}.v.on{display:block}
-.hero{position:relative;overflow:hidden;background:var(--band);color:#fff;padding:56px 0 80px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff1c 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 85%);z-index:-1}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:float 14s ease-in-out infinite}
-.blob.a{width:420px;height:420px;background:var(--acc);top:-120px;right:8%}
-.blob.b{width:360px;height:360px;background:var(--sky);bottom:-160px;left:-60px;animation-delay:-6s}
-@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:44px;align-items:center}
-.kick{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:#ffd0e1;background:#ffffff14;border:1px solid #ffffff26;padding:6px 14px;border-radius:30px}
-.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px #ff4d8d33;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px #ff4d8d00}}
-.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:900;margin:18px 0 18px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff9cc2,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#cfd8f3;font-size:17.5px;max-width:600px;margin:0 0 12px}
+.hero{background:var(--band);color:#fff;padding:52px 0 0;overflow:hidden}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:end}.hero .txt{padding-bottom:60px;align-self:center}
+.kick{display:block;font-weight:700;font-size:16px;color:#fff}
+
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;margin:18px 0 18px}
+.hero h1 em{font-style:normal}
+.hero p{color:#d9ddf7;font-size:17.5px;max-width:600px;margin:0 0 12px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.me{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:4/5}
-.me .ring{position:absolute;inset:-10px;border-radius:32px;background:conic-gradient(from var(--a,0deg),var(--acc),var(--sky),var(--acc2),var(--acc));animation:spin 8s linear infinite;filter:blur(2px)}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
-.me img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center 15%;border-radius:26px;display:block;border:6px solid var(--band)}
-.tag{position:absolute;background:#fff;color:#121a2e;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;box-shadow:0 14px 30px #0006;line-height:1.25;animation:bob 6s ease-in-out infinite}
-.tag small{display:block;font-weight:500;color:#5a6478;font-size:12.5px}
-.tag.t1{top:8%;left:-22%}.tag.t2{bottom:16%;right:-18%;animation-delay:-2s}.tag.t3{bottom:-4%;left:-8%;animation-delay:-4s}
-@keyframes bob{50%{transform:translateY(-10px)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.me{width:min(78%,300px);margin-top:20px}.tag.t1{left:-12%}.tag.t2{right:-12%}}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:-40px;position:relative;z-index:2}
-.nums div{background:var(--panel);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
-.nums b{display:block;font:900 38px "Red Hat Display";color:var(--acc)}
+.me{position:relative;width:100%;max-width:520px;justify-self:end}
+.me svg{display:block;width:100%;height:auto}
+.facts{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:30px;font-weight:700;line-height:1.3}
+.facts small{display:block;font-weight:400;font-size:14.5px;color:#d9ddf7}
+@media(max-width:860px){.hero{padding-top:34px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-bottom:26px}.me{max-width:400px;justify-self:center}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 24px;padding:30px 0;border-bottom:1px solid var(--line)}
+.nums div{padding:4px 0}
+.nums b{display:block;font:800 46px/1 Gabarito;color:var(--trait)}
 .nums span{color:var(--mute);font-size:15px}
-.sec{padding:64px 0 10px}
-.sec h2{font-size:clamp(30px,4vw,44px);margin:0 0 10px;font-weight:900}
+.sec{padding:64px 0 10px}.sec.wrap{padding-inline:18px}
+.sec h2{font-size:clamp(30px,4vw,44px);margin:0 0 10px;font-weight:800}
 .sec .lead{color:var(--mute);max-width:680px;font-size:17px;margin:0 0 28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px}
-.fcard{position:relative;background:var(--panel);border-radius:20px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;overflow:hidden;isolation:isolate}
-.fcard::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--acc),var(--sky))}
-.fcard::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(var(--acc-soft),transparent 70%);right:-90px;top:-90px;z-index:-1;transition:transform .4s}
-.fcard:hover{transform:translateY(-6px);box-shadow:0 22px 50px light-dark(#0b1f4b33,#000a)}.fcard:hover::after{transform:scale(1.4)}
+.fcard{background:var(--panel);border-radius:20px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}.fcard .in{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}.fcard .in .cta{margin-top:auto!important;padding-top:6px}.fhead{background:var(--dom);color:var(--sur);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:20px 24px 0;min-height:148px}.fhead b{font:700 17px Gabarito;align-self:flex-start}.fhead svg{height:128px;flex:none;display:block}
+
+
+.fcard:hover{border-color:var(--trait)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:13px;font-weight:700;padding:4px 11px;border-radius:20px;background:var(--acc-soft);color:var(--acc)}
-.chip.n{background:light-dark(#e6ecfa,#1a2853);color:light-dark(#13306d,#b9c8f2)}
+.chip{font-size:14px;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--dom);color:var(--sur)}
+.chip.n{background:light-dark(#e6e9f6,#203a8f);color:var(--ink)}
 .chip.ok{background:light-dark(#e2f5ec,#0f3324);color:var(--ok)}
 .fcard h3{font-size:27px;margin:0}
 .fcard p{margin:0;color:var(--mute)}
 .meter{height:9px;border-radius:6px;background:var(--line);overflow:hidden}
-.meter b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.meter b{display:block;height:100%;background:var(--lum);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
 .fstats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--mute)}
-.fstats b{font:800 22px "Red Hat Display";color:var(--ink);margin-inline-end:4px}
+.fstats b{font:800 22px Gabarito;color:var(--ink);margin-inline-end:4px}
 .dots{display:flex;flex-wrap:wrap;gap:5px}
-.dots span{width:24px;height:24px;border-radius:6px;background:var(--line);font-size:11px;display:grid;place-items:center;color:var(--mute);font-weight:700}
+.dots span{width:26px;height:26px;border-radius:50%;background:light-dark(#e6e9f6,#203a8f);font-size:12px;display:grid;place-items:center;color:var(--ink);font-weight:700}
 .dots span.done{background:var(--ok);color:#fff}.dots span.half{background:var(--acc-soft);color:var(--acc)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.steps div{background:var(--panel);border-radius:18px;padding:24px;border:1px solid var(--line);position:relative;overflow:hidden}
+.steps div{padding:4px 0}
 .steps svg{width:44px;height:44px;margin-bottom:10px}
 .steps h3{margin:0 0 8px;font-size:21px}.steps p{margin:0;color:var(--mute)}
-.band{margin:70px 0 0;background:linear-gradient(120deg,var(--band),#2a1050);color:#fff;padding:54px 0}
-.band .wrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:center}
-.band img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid var(--acc2)}
-.band h2{margin:0 0 8px;font-size:32px}.band p{margin:0 0 16px;color:#cfd8f3;max-width:720px}
-@media(max-width:640px){.band .wrap{grid-template-columns:1fr}.band img{width:110px;height:110px}}
-footer{background:#060d22;color:#9aa6c2;padding:40px 0 50px;font-size:15px;margin-top:0}
+.band{margin:70px 0 0;background:var(--band);color:#fff;padding:54px 0 0;overflow:hidden}
+.band .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;align-items:end}.band .wrap>div{padding-bottom:54px;align-self:center}
+.band img{width:260px;height:270px;border-radius:0 135px 0 0;object-fit:cover;object-position:top;display:block}
+.band h2{margin:0 0 8px;font-size:32px}.band p{margin:0 0 16px;color:#d9ddf7;max-width:720px}
+@media(max-width:640px){.band .wrap{grid-template-columns:1fr;gap:20px}.band img{width:200px;height:210px;order:2}.band .wrap>div{padding-bottom:0}}
+footer{background:var(--nuit);color:#b9bfe4;padding:44px 0 50px;font-size:15px}footer svg{height:44px;display:block;margin-bottom:12px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
-footer b{color:#fff;font-family:"Red Hat Display"}
-footer a{color:#ffd0e1}
+footer b{color:#fff;font-family:Gabarito}
+footer a{color:#fff}
 </style>
 <style>
-.offre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:26px;background:linear-gradient(135deg,#0b1f4b,#2a0f3f);border-radius:26px;padding:34px;color:#fff;position:relative;overflow:hidden;isolation:isolate}
-.offre::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(#e0115f66,transparent 65%);right:-140px;top:-160px;z-index:-1}
-.offre .kick{background:#ffffff1f;color:#fff}
+.offre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:34px;background:var(--band2);border-radius:26px;padding:36px;color:var(--sur)}
+
+.offre .kick{color:var(--sur)}
 .offre .px{display:flex;align-items:flex-end;gap:12px;margin:14px 0 10px}
-.offre .px b{font:900 96px/0.85 "Red Hat Display";background:linear-gradient(135deg,#fff,#ff8fb6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.offre .px span{font:800 24px/1.1 "Red Hat Display"}.offre .px small{font:500 15px "Red Hat Text";color:#cfd8f3}
-.offre-prix p{color:#dfe5f7;margin:0 0 18px}
-.offre .pay{display:block;color:#aab6d8;margin-top:12px;font-size:14px}
-.offre-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.offre-tiles div{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:18px;padding:18px;backdrop-filter:blur(4px);transition:transform .3s,background .3s}
-.offre-tiles div:hover{transform:translateY(-4px);background:#ffffff17}
+.offre .px b{font:800 132px/.78 Gabarito}
+.offre .px span{font:800 24px/1.1 Gabarito}.offre .px small{font:500 16px "Red Hat Text"}
+.offre-prix p{margin:0 0 18px}
+.offre .pay{display:block;margin-top:12px;font-size:15px}
+.offre-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 28px}
+
+
 .offre-tiles svg{width:38px;height:38px;margin-bottom:8px}
-.offre-tiles h3{margin:0 0 6px;font-size:18px;color:#fff}.offre-tiles p{margin:0;color:#cfd8f3;font-size:15px}
+.offre-tiles h3{margin:0 0 6px;font-size:20px}.offre-tiles p{margin:0;font-size:15.5px}
 @media(max-width:860px){.offre{grid-template-columns:1fr;padding:26px}}
-.meetbox{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#eef3ff,#fde7ef);border:1px solid var(--line);border-radius:18px;padding:20px;margin:26px 0}
+.meetbox{--trait:#fff;display:flex;gap:16px;align-items:flex-start;background:#0b1a52;color:#fff;border-radius:18px;padding:22px;margin:26px 0}
 .meetbox svg{width:46px;height:46px;flex:none}
-.meetbox h3{margin:0 0 6px!important;font-size:20px;color:#0b1f4b}.meetbox p{margin:0 0 12px!important;color:#2b3550}
+.meetbox h3{margin:0 0 6px!important;font-size:20px;color:#fff!important}.meetbox p{margin:0 0 14px!important;color:#d9ddf7!important}
+@media(max-width:600px){.meetbox{flex-direction:column;gap:10px}}
 .meetbox .btn{min-height:44px}
-@media (prefers-color-scheme:dark){.meetbox{background:linear-gradient(135deg,#13224a,#3a0f24)}.meetbox h3{color:#fff}.meetbox p{color:#cfd8f3}}
-.paybox{background:var(--acc-soft);border-radius:16px;padding:18px 20px;display:grid;gap:8px}
-.paybox b.big{font:900 22px "Red Hat Display";color:var(--acc)}
+.paybox{background:light-dark(#e6e9f6,#0b1a52);border-radius:16px;padding:18px 20px;display:grid;gap:8px}
+.paybox b.big{font:800 22px Gabarito;color:var(--ink)}
 .paybox p{margin:0}
-.paynum{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:800 22px "Red Hat Display";color:var(--ink)}
+.paynum{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font:800 22px Gabarito;color:var(--ink)}
 .paynum button{min-height:36px;padding:0 12px;font-size:14px}
 .paycards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:4px 0}
 .paycard{background:var(--panel);border-radius:14px;padding:14px 16px;display:grid;gap:4px;border-top:5px solid}
@@ -154,21 +178,22 @@ footer a{color:#ffd0e1}
 </style>
 <section class="v" id="v-accueil">
   <div class="hero">
-    <span class="blob a"></span><span class="blob b"></span>
+    
     <div class="wrap">
-      <div>
+      <div class="txt">
         <span class="kick">Formations en ligne · apprendre, grandir, avancer</span>
         <h1>Apprenez à votre rythme, <em>du niveau débutant au niveau expert.</em></h1>
         <p>Je m'appelle Dan Ilunga. Je suis formateur, et j'aime transmettre.</p>
         <p>Sur iDan Académie, je rassemble des formations utiles pour votre travail et pour votre vie. Chaque cours avance page par page, avec des exercices, des corrigés et un accompagnement personnel. Le catalogue s'agrandit au fil des mois, dans de nouveaux domaines.</p>
         <div class="cta"><a class="btn p" href="#formations">Voir les formations</a><a class="btn g" href="#demande">Demander un accès</a></div>
+        <div class="facts"><span>Licence en informatique<small>Business Information System</small></span><span>Suivi personnel<small>après chaque module</small></span></div>
       </div>
       <div class="me">
-        <span class="ring"></span>
-        <img src="dan.jpg" alt="Dan Ilunga, formateur">
-        <div class="tag t1">Licence en informatique<small>Business Information System</small></div>
-        <div class="tag t2">25 apprenants formés<small>en séances pratiques</small></div>
-        <div class="tag t3">Suivi personnel<small>après chaque module</small></div>
+        <svg viewBox="0 0 90 92" role="img" aria-label="Dan Ilunga, formateur">
+          <defs><clipPath id="porte"><path d="M8 4H42A44 44 0 0 1 86 48V92H8Z"/></clipPath></defs>
+          <image href="dan.jpg" x="4" y="-3" width="82" height="102.5" preserveAspectRatio="xMidYMin slice" clip-path="url(#porte)"/>
+          <circle cx="10" cy="17" r="9.5" fill="#e0115f"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -190,10 +215,10 @@ footer a{color:#ffd0e1}
         <small class="pay">Paiement par M-Pesa ou Orange Money</small>
       </div>
       <div class="offre-tiles">
-        <div><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="28" rx="6" fill="#e0115f22" stroke="#e0115f" stroke-width="2.5"/><path d="M14 18h16M14 24h10M14 30h13" stroke="#e0115f" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Le cours complet</h3><p>Toutes les pages, les exemples, les exercices et leurs corrigés. Vous avancez à votre rythme.</p></div>
-        <div><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="11" width="24" height="22" rx="5" fill="#3d7bff22" stroke="#3d7bff" stroke-width="2.5"/><path d="M29 19l10-6v18l-10-6z" fill="#3d7bff22" stroke="#3d7bff" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Un échange Meet après chaque module</h3><p>On se retrouve en visio. Je reviens avec vous sur les points difficiles et je réponds à toutes vos questions.</p></div>
-        <div><svg viewBox="0 0 44 44" fill="none"><path d="M22 5l14 6v10c0 9-6 15-14 18-8-3-14-9-14-18V11z" fill="#0b7a4b22" stroke="#0b7a4b" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22l4 4 8-8" stroke="#0b7a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Des évaluations surveillées</h3><p>Chaque test et l'examen final se passent sur Meet, sous mes yeux. Votre niveau est vérifié pour de vrai.</p></div>
-        <div><svg viewBox="0 0 44 44" fill="none"><path d="M22 6a16 16 0 0 0-13.8 24L6 38l8.3-2.2A16 16 0 1 0 22 6z" fill="#f2a90022" stroke="#d99700" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 18c0 6 4 10 10 10l2-3-3-2-2 1c-2-1-3-2-4-4l1-2-2-3z" fill="#d99700"/></svg><h3>Une aide sur WhatsApp</h3><p>Vous bloquez sur un exercice entre deux séances ? Vous m'écrivez, je vous débloque.</p></div>
+        <div><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="28" rx="6" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M14 18h16M14 24h10M14 30h13" style="stroke:var(--trait)" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Le cours complet</h3><p>Toutes les pages, les exemples, les exercices et leurs corrigés. Vous avancez à votre rythme.</p></div>
+        <div><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="11" width="24" height="22" rx="5" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M29 19l10-6v18l-10-6z" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Un échange Meet après chaque module</h3><p>On se retrouve en visio. Je reviens avec vous sur les points difficiles et je réponds à toutes vos questions.</p></div>
+        <div><svg viewBox="0 0 44 44" fill="none"><path d="M22 5l14 6v10c0 9-6 15-14 18-8-3-14-9-14-18V11z" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22l4 4 8-8" style="stroke:var(--trait)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Des évaluations surveillées</h3><p>Chaque test et l'examen final se passent sur Meet, sous mes yeux. Votre niveau est vérifié pour de vrai.</p></div>
+        <div><svg viewBox="0 0 44 44" fill="none"><path d="M22 6a16 16 0 0 0-13.8 24L6 38l8.3-2.2A16 16 0 1 0 22 6z" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 18c0 6 4 10 10 10l2-3-3-2-2 1c-2-1-3-2-4-4l1-2-2-3z" style="fill:var(--trait)"/></svg><h3>Une aide sur WhatsApp</h3><p>Vous bloquez sur un exercice entre deux séances ? Vous m'écrivez, je vous débloque.</p></div>
       </div>
     </div>
   </section>
@@ -202,9 +227,9 @@ footer a{color:#ffd0e1}
     <h2 class="rv">Comment ça marche</h2>
     <p class="lead rv">Trois étapes suffisent pour commencer.</p>
     <div class="steps">
-      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="7" width="34" height="30" rx="6" fill="#e0115f22" stroke="#e0115f" stroke-width="2.5"/><path d="M13 17h18M13 23h12M13 29h15" stroke="#e0115f" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Vous choisissez une formation.</h3><p>Le programme complet est visible. Vous pouvez lire les introductions gratuitement.</p></div>
-      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" fill="#3d7bff22" stroke="#3d7bff" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" stroke="#3d7bff" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" fill="#3d7bff"/></svg><h3>Vous demandez votre accès.</h3><p>Vous payez 9 dollars par M-Pesa ou Orange Money, puis vous remplissez le formulaire. Vous recevez votre mot de passe par e-mail.</p></div>
-      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#0b7a4b22" stroke="#0b7a4b" stroke-width="2.5"/><path d="M15 22.5l5 5 9-10" stroke="#0b7a4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Vous avancez à votre rythme.</h3><p>Votre progression reste dans votre navigateur. Vous reprenez là où vous vous êtes arrêté.</p></div>
+      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="7" width="34" height="30" rx="6" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M13 17h18M13 23h12M13 29h15" style="stroke:var(--trait)" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Vous choisissez une formation.</h3><p>Le programme complet est visible. Vous pouvez lire les introductions gratuitement.</p></div>
+      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" style="stroke:var(--trait)" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" style="fill:var(--trait)"/></svg><h3>Vous demandez votre accès.</h3><p>Vous payez 9 dollars par M-Pesa ou Orange Money, puis vous remplissez le formulaire. Vous recevez votre mot de passe par e-mail.</p></div>
+      <div class="rv"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 22.5l5 5 9-10" style="stroke:var(--trait)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Vous avancez à votre rythme.</h3><p>Votre progression reste dans votre navigateur. Vous reprenez là où vous vous êtes arrêté.</p></div>
     </div>
   </section>
 
@@ -218,41 +243,41 @@ footer a{color:#ffd0e1}
   <section class="band">
     <div class="wrap rv">
       <img src="dan.jpg" alt="">
-      <div><h2>Qui suis-je ?</h2><p>J'ai une licence en informatique et une vraie expérience de terrain. J'ai formé des apprenants en présentiel, conçu des tableaux de bord automatisés et développé pour le web. Ici, je vous transmets tout ça de façon simple.</p><a class="btn p" href="#formateur">Découvrir mon parcours</a></div>
+      <div><h2>Qui suis-je ?</h2><p>J'ai une licence en informatique et une vraie expérience de terrain. J'ai formé des apprenants en présentiel, conçu des tableaux de bord automatisés et développé pour le web. Ici, je vous transmets tout ça de façon simple.</p><a class="btn p" href="#formateur">Découvrir mon parcours</a></div>
     </div>
   </section>
 </section>
 
 <!-- ====== FORMATIONS ====== -->
 <style>
-.phead{background:var(--band);color:#fff;padding:46px 0 54px;position:relative;overflow:hidden;isolation:isolate}
-.phead h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 10px;font-weight:900}
-.phead p{color:#cfd8f3;max-width:700px;margin:0;font-size:17px}
+.phead{background:var(--band);color:#fff;padding:52px 0 58px;position:relative;overflow:hidden;isolation:isolate}.phead::after,.chero::after{content:"";position:absolute;z-index:-1;right:max(18px,calc(50% - 582px));bottom:0;height:calc(100% - 28px);aspect-ratio:78/84;background:#ffffff1c;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 8 78 84'%3E%3Cpath fill='%23000' d='M12 8H48A42 42 0 0 1 51 91.9V57A11 11 0 0 0 29 57V92H12Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 8 78 84'%3E%3Cpath fill='%23000' d='M12 8H48A42 42 0 0 1 51 91.9V57A11 11 0 0 0 29 57V92H12Z'/%3E%3C/svg%3E") center/contain no-repeat}@media(max-width:860px){.phead::after,.chero::after{display:none}}
+.phead h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 10px;font-weight:800}
+.phead p{color:#d9ddf7;max-width:700px;margin:0;font-size:17px}
 </style>
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
 .filters button{min-height:42px;padding:0 18px;border-radius:30px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px "Red Hat Text";cursor:pointer;transition:all .2s}
-.filters button:hover{border-color:var(--acc)}
-.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters button:hover{border-color:var(--trait)}
+.filters button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 .filters small{opacity:.75;margin-inline-start:4px}
 </style>
 <section class="v" id="v-formations">
-  <div class="phead"><span class="blob a"></span><div class="wrap"><h1>Toutes les formations</h1><p>Chaque parcours va du niveau débutant au niveau expert. Le catalogue s'agrandit régulièrement, dans de nouveaux domaines.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Toutes les formations</h1><p>Chaque parcours va du niveau débutant au niveau expert. Le catalogue s'agrandit régulièrement, dans de nouveaux domaines.</p></div></div>
   <section class="sec wrap"><div class="filters" id="filters" role="group" aria-label="Filtrer par domaine"></div><div class="grid cards" id="cards-all"></div></section>
 </section>
 
 <!-- ====== FORMATEUR ====== -->
 <style>
 .about{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
-.about img{width:100%;border-radius:22px;box-shadow:var(--shadow);position:sticky;top:90px}
+.about img{width:100%;border-radius:0 150px 0 0;position:sticky;top:90px}
 .about h2{font-size:26px;margin:34px 0 10px}.about h2:first-child{margin-top:0}
 .about p{margin:0 0 12px;font-size:17px;max-width:720px}
-.contact{background:var(--panel);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:30px}
+.contact{background:var(--panel);border-radius:18px;padding:22px;border:1px solid var(--line);margin-top:30px}
 .contact p{margin:4px 0}
 @media(max-width:760px){.about{grid-template-columns:1fr}.about img{position:static;max-width:260px}}
 </style>
 <section class="v" id="v-formateur">
-  <div class="phead"><span class="blob a"></span><span class="blob b"></span><div class="wrap"><h1>Dan Ilunga, formateur</h1><p>Je forme avec patience, avec des exemples concrets et un vrai suivi de chaque apprenant.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Dan Ilunga, formateur</h1><p>Je forme avec patience, avec des exemples concrets et un vrai suivi de chaque apprenant.</p></div></div>
   <section class="sec wrap about">
     <img src="dan.jpg" alt="Dan Ilunga" class="rv">
     <div>
@@ -278,7 +303,7 @@ footer a{color:#ffd0e1}
 <!-- ====== DEMANDE ====== -->
 <style>
 .req{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:28px;align-items:start}
-.form{background:var(--panel);border-radius:20px;padding:26px;box-shadow:var(--shadow);display:grid;gap:16px}
+.form{background:var(--panel);border-radius:20px;padding:26px;border:1px solid var(--line);display:grid;gap:16px}
 .form label{display:grid;gap:6px;font-weight:700;font-size:15px}
 .form input,.form select,.form textarea{min-height:48px;border-radius:11px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;font-size:16px;font-weight:400;transition:border-color .2s}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--acc);outline:none}
@@ -293,7 +318,7 @@ footer a{color:#ffd0e1}
 @media(max-width:820px){.req{grid-template-columns:1fr}}
 </style>
 <section class="v" id="v-demande">
-  <div class="phead"><span class="blob a"></span><div class="wrap"><h1>Demander un accès</h1><p>Payez 9 dollars par M-Pesa ou Orange Money, puis remplissez ce formulaire. Je vérifie votre paiement et je vous envoie votre accès par e-mail.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Demander un accès</h1><p>Payez 9 dollars par M-Pesa ou Orange Money, puis remplissez ce formulaire. Je vérifie votre paiement et je vous envoie votre accès par e-mail.</p></div></div>
   <section class="sec wrap req">
     <form class="form" id="reqf">
       <div class="paybox">
@@ -305,7 +330,7 @@ footer a{color:#ffd0e1}
         </div>
         <p>Gardez la référence de la transaction. Elle figure dans le SMS de confirmation.</p>
       </div>
-      <b class="big" style="font:900 22px 'Red Hat Display';color:var(--acc)">Étape 2 : remplissez le formulaire</b>
+      <b class="big" style="font:800 22px Gabarito;color:var(--ink)">Étape 2 : remplissez le formulaire</b>
       <div class="two"><label>Nom complet<input id="r-nom" autocomplete="name" required></label><label>E-mail<input id="r-mail" type="email" autocomplete="email"></label></div>
       <div class="two"><label>Téléphone ou WhatsApp<input id="r-tel" autocomplete="tel"></label><label>Formation souhaitée<select id="r-form"></select></label></div>
       <div class="two"><label>Paiement envoyé par<select id="r-pmode"><option>M-Pesa</option><option>Orange Money</option></select></label><label>Numéro qui a envoyé l'argent<input id="r-pnum" autocomplete="tel" placeholder="+243 …"></label></div>
@@ -323,7 +348,7 @@ footer a{color:#ffd0e1}
       <p>Je vérifie votre paiement. Dès qu'il est confirmé, vous recevez par e-mail votre lien et votre mot de passe.</p>
       <p>Vous suivez la formation à votre rythme. À la fin de chaque module, vous réservez votre échange avec moi sur Google Meet.</p>
       <p>Les tests et l'examen final se passent aussi sur Meet, sous ma surveillance.</p>
-      <p>Une question ? Écrivez-moi à ilungadaan@gmail.com.</p>
+      <p>Une question ? Écrivez-moi à ilungadaan@gmail.com.</p>
     </aside>
   </section>
 </section>
@@ -331,28 +356,28 @@ footer a{color:#ffd0e1}
 <!-- ====== ESPACE FORMATEUR ====== -->
 <style>
 .avis-sum{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 22px}
-.avis-sum .big{font:900 46px/1 "Red Hat Display";color:var(--ink)}
-.avis-sum .st{font-size:26px;color:#f2a900;letter-spacing:3px}
+.avis-sum .big{font:800 46px/1 Gabarito;color:var(--ink)}
+.avis-sum .st{font-size:26px;color:light-dark(#b96a00,#ffb35c);letter-spacing:3px}
 .avis-sum small{display:block;color:var(--mute);font-size:15px}
 .avis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.avis{background:var(--panel);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.avis::before{content:"\201C";position:absolute;right:16px;top:-6px;font:900 90px/1 Georgia,serif;color:var(--acc-soft)}
-.avis .st{color:#f2a900;font-size:19px;letter-spacing:2px}
+.avis{background:var(--panel);border-radius:18px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.avis::before{content:"\201C";position:absolute;right:16px;top:-6px;font:800 90px/1 Gabarito;color:var(--acc-soft)}
+.avis .st{color:light-dark(#b96a00,#ffb35c);font-size:19px;letter-spacing:2px}
 .avis p{margin:0;line-height:1.6}
 .avis .who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
-.avis .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--acc),var(--sky));flex:none}
+.avis .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--band2);flex:none}
 .avis .who b{display:block}.avis .who small{color:var(--mute)}
 .avis-empty{background:var(--panel);border-radius:18px;padding:22px;border:1px dashed var(--line);color:var(--mute)}
 .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
 .stars input{position:absolute;opacity:0;width:1px;height:1px}
 .stars label{font-size:38px;line-height:1;color:var(--line);cursor:pointer;transition:transform .15s,color .15s;display:block!important}
-.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:#f2a900}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:light-dark(#b96a00,#ffb35c)}
 .stars label:hover{transform:scale(1.15)}
 .stars input:focus-visible+label{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 #v-err{color:var(--ok);font-weight:700;min-height:1.6em}
 </style>
 <section class="v" id="v-avis">
-  <div class="phead"><span class="blob a"></span><div class="wrap"><h1>Les avis des apprenants</h1><p>Ce sont de vrais avis, laissés par des personnes que j'ai formées. Je relis chaque avis avant sa publication.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Les avis des apprenants</h1><p>Ce sont de vrais avis, laissés par des personnes que j'ai formées. Je relis chaque avis avant sa publication.</p></div></div>
   <section class="sec wrap">
     <div class="avis-sum" id="avis-sum"></div>
     <div class="avis-grid" id="avis-list"></div>
@@ -369,7 +394,7 @@ footer a{color:#ffd0e1}
           <input type="radio" name="vn" id="vn2" value="2"><label for="vn2" title="2 étoiles : moyen">★</label>
           <input type="radio" name="vn" id="vn1" value="1"><label for="vn1" title="1 étoile : décevant">★</label>
         </div></div>
-      <label>Votre avis<textarea id="v-txt" maxlength="600" placeholder="Qu'avez-vous appris ? Qu'est-ce qui vous a aidé ?"></textarea></label>
+      <label>Votre avis<textarea id="v-txt" maxlength="600" placeholder="Qu'avez-vous appris ? Qu'est-ce qui vous a aidé ?"></textarea></label>
       <label>Votre e-mail (facultatif, il ne sera jamais affiché)<input id="v-mail" type="email" autocomplete="email"></label>
       <input id="v-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;opacity:0">
       <div class="send"><button class="btn p" type="button" id="v-send">Envoyer mon avis</button></div>
@@ -385,7 +410,7 @@ footer a{color:#ffd0e1}
 </section>
 
 <section class="v" id="v-admin">
-  <div class="phead"><span class="blob a"></span><div class="wrap"><h1>Espace formateur</h1><p>Cette page vous aide à envoyer les accès à vos élèves. Elle ne contient aucun mot de passe et n'enregistre rien.</p></div></div>
+  <div class="phead"><div class="wrap"><h1>Espace formateur</h1><p>Cette page vous aide à envoyer les accès à vos élèves. Elle ne contient aucun mot de passe et n'enregistre rien.</p></div></div>
   <section class="sec wrap req">
     <form class="form" id="admf">
       <h2 style="margin:0;font-size:26px">Envoyer un accès à un élève</h2>
@@ -405,22 +430,22 @@ footer a{color:#ffd0e1}
 
 <!-- ====== PAGE FORMATION ====== -->
 <style>
-.chero{background:var(--band);color:#fff;padding:44px 0 46px;position:relative;overflow:hidden;isolation:isolate}
-.chero h1{font-size:clamp(32px,5vw,54px);margin:12px 0 12px;font-weight:900}
-.chero p{color:#cfd8f3;max-width:720px;margin:0 0 18px;font-size:17px}
-.chero .chip{background:#ffffff1f;color:#fff}
+.chero{background:var(--dom);color:var(--sur);padding:48px 0 50px;position:relative;overflow:hidden;isolation:isolate}
+.chero h1{font-size:clamp(32px,5vw,54px);margin:12px 0 12px;font-weight:800}
+.chero p{max-width:720px;margin:0 0 18px;font-size:17px}
+.chero .chip{background:#ffffff26;color:var(--sur)}
 .cbody{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-top:34px;padding-bottom:60px}
-.lock{background:var(--panel);border-radius:20px;padding:24px;box-shadow:var(--shadow);position:sticky;top:84px;display:grid;gap:12px}
+.lock{background:var(--panel);border-radius:20px;padding:24px;border:1px solid var(--line);position:sticky;top:84px;display:grid;gap:12px}
 .lock svg{width:56px;height:56px}.lock h2{margin:0;font-size:24px}.lock p{margin:0;color:var(--mute)}
-.lock input{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;letter-spacing:.04em}
+.lock input{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;letter-spacing:.04em}
 .lock input:focus{border-color:var(--acc);outline:none}
 .err{color:var(--acc);font-weight:700;min-height:1.5em;margin:0}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .prog{display:grid;gap:12px}
 .pu{background:var(--panel);border-radius:16px;border:1px solid var(--line);overflow:hidden}
 .pu>button{width:100%;background:none;border:0;color:inherit;text-align:start;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;min-height:64px}
-.pu>button i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px "Red Hat Display";background:var(--acc-soft);color:var(--acc)}
-.pu.t>button i{background:var(--chk);color:var(--chk-ink)}.pu.r>button i{background:light-dark(#e6ecfa,#1a2853);color:light-dark(#13306d,#b9c8f2)}
+.pu>button i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 16px Gabarito;background:var(--dom);color:var(--sur)}
+.pu.t>button i{background:var(--lum)}.pu.r>button i{background:light-dark(#e6e9f6,#203a8f);color:var(--ink)}
 .pu>button b{display:block;font-size:17px;line-height:1.3}.pu>button small{color:var(--mute)}
 .pu ol{list-style:none;margin:0;padding:0 20px 14px 78px;display:none}.pu.open ol{display:block}
 .pu li{padding:6px 0;font-size:15px;color:var(--mute);display:flex;gap:10px}
@@ -455,31 +480,31 @@ footer a{color:#ffd0e1}
 .page{padding:24px 16px 70px;max-width:920px;width:100%;margin:0 auto}
 .crumb{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px}
 .crumb a{text-decoration:none;color:var(--acc);font-weight:500}
-.head{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(125deg,var(--band),#1d1450);color:#fff;border-radius:20px 20px 0 0;padding:28px 30px 24px;margin-top:12px}
-.head::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--acc);filter:blur(70px);opacity:.35;right:-80px;top:-120px;z-index:-1}
-.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 11px;border-radius:20px;background:#ffffff26;margin-bottom:10px}
-.badge.check{background:#f2c55c;color:#3a2a00}.badge.answer{background:var(--acc)}
-.head h1{margin:0;font-size:clamp(26px,4vw,40px);font-weight:900}
-.head h1 span{color:#f58ab1;margin-inline-end:10px}
-.head p{margin:10px 0 0;color:#cfd8f3;font-size:15px}
-.pbar{height:6px;background:#ffffff26;border-radius:4px;margin-top:16px;overflow:hidden}.pbar b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.prose{background:var(--panel);border-radius:0 0 20px 20px;padding:10px 30px 30px;border:1px solid var(--line);border-top:0}
+.head{background:var(--band);color:#fff;border-radius:20px 20px 0 0;padding:28px 30px 24px;margin-top:12px}
+
+.badge{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:20px;background:var(--dom);color:var(--sur);margin-bottom:10px}
+.badge.check{background:#9a3412}.badge.answer{background:var(--lum)}
+.head h1{margin:0;font-size:clamp(26px,4vw,40px);font-weight:800}
+.head h1 span{color:#ff86ab;margin-inline-end:10px}
+.head p{margin:10px 0 0;color:#d9ddf7;font-size:15px}
+.pbar{height:6px;background:#ffffff26;border-radius:4px;margin-top:16px;overflow:hidden}.pbar b{display:block;height:100%;background:var(--lum);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.prose{color-scheme:light;color:var(--ink);background:var(--panel);border-radius:0 0 20px 20px;padding:10px 30px 30px;border:1px solid var(--line);border-top:0}
 .prose>*{animation:up .55s both;animation-delay:var(--d,0s)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .prose h3{font-size:22px;margin:30px 0 10px}
 .prose table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
 .prose th,.prose td{border:1px solid var(--line);padding:9px 11px;text-align:start;vertical-align:top}
-.prose th{background:var(--band2);color:#fff;font-family:"Red Hat Display";font-weight:700}
-.prose tr:nth-child(even) td{background:light-dark(#f6f8fc,#13204a)}
+.prose th{background:var(--band2);color:#fff;font-family:Gabarito;font-weight:700}
+.prose tr:nth-child(even) td{background:light-dark(#f3f5fc,#12256b)}
 .prose tbody tr{transition:background .2s}.prose tbody tr:hover td{background:var(--acc-soft)}
-.prose code{background:light-dark(#eef1f7,#1c2a55);padding:1px 6px;border-radius:5px;font-size:.92em}
-.prose pre{background:#0b1f4b;color:#e8ecf6;padding:16px;border-radius:12px;font-size:14px;line-height:1.5}
+.prose code{background:light-dark(#e6e9f6,#203a8f);padding:1px 6px;border-radius:5px;font-size:.92em}
+.prose pre{background:#0b1a52;color:#eef0fb;padding:16px;border-radius:12px;font-size:14px;line-height:1.5}
 .prose pre code{background:none;padding:0;color:inherit}
 .prose li{margin:4px 0}
-.obj{border-inline-start:5px solid var(--acc);background:var(--acc-soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}.obj p{margin:4px 0 0}
+.obj{background:var(--acc-soft);padding:16px 20px;border-radius:14px;margin:20px 0}.obj p{margin:4px 0 0}
 .plan{counter-reset:p;list-style:none;padding:0}
 .plan li{counter-increment:p;padding:11px 0 11px 46px;position:relative;border-bottom:1px solid var(--line)}
-.plan li::before{content:var(--n) counter(p);position:absolute;inset-inline-start:0;font-weight:800;color:var(--acc);font-family:"Red Hat Display"}
+.plan li::before{content:var(--n) counter(p);position:absolute;inset-inline-start:0;font-weight:800;color:var(--acc);font-family:Gabarito}
 .reveal{border:2px solid var(--acc);border-radius:14px;margin:22px 0;overflow:hidden}
 .reveal summary{padding:12px 16px;font-weight:700;color:var(--acc);min-height:50px;display:flex;align-items:center;list-style:none;cursor:pointer}
 .reveal summary::-webkit-details-marker{display:none}
@@ -493,7 +518,7 @@ footer a{color:#ffd0e1}
 .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:20px}
 .foot button{min-height:52px;border-radius:12px;padding:0 18px;font-weight:700;border:2px solid var(--band2);background:var(--panel);color:var(--ink);transition:transform .2s}
 .foot button:hover:not([disabled]){transform:translateY(-2px)}
-.foot button.next{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 8px 22px #e0115f44}
+.foot button.next{background:var(--lum);border-color:transparent;color:var(--sur)}
 .foot button.done{border-color:var(--ok);color:var(--ok)}
 .foot button[disabled]{opacity:.35;cursor:default}
 .foot .nt{font-size:13px;display:block;font-weight:500;opacity:.8}
@@ -512,7 +537,7 @@ footer a{color:#ffd0e1}
 
 <footer>
   <div class="wrap">
-    <div><b>iDan Académie</b><br>Formations de Dan Ilunga · Kinshasa, RD Congo</div>
+    <div><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 637 100"><path d="M12 8H48A42 42 0 0 1 51 91.9V57A11 11 0 0 0 29 57V92H12Z" fill="#FFFFFF"/><circle cx="40" cy="30" r="10.5" fill="#E0115F"/><path d="M123 78H109.9V38.8H123ZM131 78V23.5H150.4Q159 23.5 165.2 26.8Q171.4 30 174.6 36.1Q177.9 42.2 177.9 50.7Q177.9 59.4 174.6 65.4Q171.3 71.5 165.1 74.8Q159 78 150.3 78ZM143.9 70.8 138.6 65.4H149.4Q154.1 65.4 157.5 64Q160.9 62.5 162.8 59.2Q164.6 55.9 164.6 50.7Q164.6 45.6 162.8 42.4Q161 39.1 157.6 37.6Q154.2 36.1 149.5 36.1H138L143.9 32.5ZM195 79Q190.8 79 187.6 77.4Q184.4 75.8 182.6 72.8Q180.8 69.8 180.8 65.9Q180.8 61.8 182.8 58.8Q184.7 55.9 188 54.4Q191.2 52.8 195.1 52.8Q201 52.8 204.6 55.5Q208.3 58.2 209.4 63.4L204.2 62.2V53.3Q204.2 51.3 202.7 49.8Q201.3 48.4 198.2 48.4Q196.1 48.4 193.3 49Q190.5 49.5 187.4 51L183.7 41.8Q187.2 40.1 191.4 38.9Q195.7 37.8 200.2 37.8Q205.8 37.8 209.6 39.8Q213.4 41.8 215.3 45.4Q217.2 49 217.2 54V78H206.3L203.8 70.2L209.4 68.5Q208.2 73.4 204.7 76.2Q201.1 79 195 79ZM199.4 70.2Q201.6 70.2 203 69Q204.3 67.8 204.3 65.9Q204.3 64.1 203 62.9Q201.6 61.7 199.4 61.7Q197 61.7 195.6 62.9Q194.3 64.1 194.3 65.9Q194.3 67.8 195.6 69Q197 70.2 199.4 70.2ZM248.8 37.8Q252.7 37.8 255.2 39.1Q257.7 40.5 259 42.8Q260.4 45 260.9 47.9Q261.4 50.8 261.4 53.9V78H248.5V55.4Q248.5 52.4 247.5 51.4Q246.6 50.5 244.7 50.5Q243.4 50.5 241.8 51Q240.3 51.5 238.8 52.5Q237.4 53.5 235.9 54.9L233.1 48.4H237.1V78H224.2V38.8H233.8L236.3 46.9L231.6 46.4Q233.6 44.2 236.3 42.2Q239 40.2 242.1 39Q245.3 37.8 248.8 37.8ZM292.8 57.5H320.9V66.2H292.8ZM282 78 301.4 23.5H313L332.1 78H322.6L306.1 29.9H308.3L291.4 78ZM355.5 78.9Q349.5 78.9 345.1 76.2Q340.6 73.6 338.2 69Q335.8 64.5 335.8 58.5Q335.8 52.5 338.2 47.9Q340.6 43.3 345.1 40.7Q349.5 38.1 355.5 38.1Q361.5 38.1 366.2 41.2Q370.9 44.3 373 49.5L364.3 53.3Q363.1 50.2 360.8 48.6Q358.5 47 355.4 47Q351 47 348.1 50Q345.2 53 345.2 58.5Q345.2 63.8 348.1 66.9Q351 69.9 355.4 69.9Q358.5 69.9 360.8 68.3Q363.1 66.7 364.3 63.7L373 67.4Q370.8 72.6 366.1 75.7Q361.4 78.9 355.5 78.9ZM391 79.1Q386.6 79.1 383.3 77.5Q380.1 75.8 378.3 72.9Q376.6 69.9 376.6 65.8Q376.6 61.8 378.4 58.9Q380.2 55.9 383.4 54.2Q386.7 52.5 391 52.5Q396.7 52.5 400.2 55Q403.7 57.6 405 62.2L400.3 61.9V52.2Q400.3 49.8 398.7 47.9Q397 46 393.1 46Q390.9 46 388.2 46.5Q385.4 47 382.6 48.4L379.8 41.5Q383.1 39.8 386.8 39Q390.6 38.1 394.2 38.1Q399.4 38.1 402.8 40Q406.2 41.8 407.9 45Q409.6 48.2 409.6 52.4V78H402.5L400.4 70.7L405 69.4Q403.6 74.2 400 76.6Q396.3 79.1 391 79.1ZM393.2 71.5Q396.4 71.5 398.4 70Q400.3 68.5 400.3 65.8Q400.3 63 398.4 61.6Q396.4 60.1 393.2 60.1Q390 60.1 388 61.6Q386.1 63 386.1 65.8Q386.1 68.5 388 70Q390 71.5 393.2 71.5ZM434.4 78.9Q429.1 78.9 425 76.3Q421 73.7 418.7 69.1Q416.4 64.5 416.4 58.4Q416.4 52.3 418.7 47.8Q421 43.2 425 40.6Q429.1 38.1 434.5 38.1Q439.7 38.1 443.6 40.5Q447.4 43 449.6 47.6Q451.8 52.2 451.8 58.4Q451.8 64.6 449.6 69.2Q447.4 73.8 443.5 76.3Q439.6 78.9 434.4 78.9ZM436 70.6Q440.5 70.6 443.2 67.2Q446 63.9 446 58.5Q446 53 443.2 49.7Q440.5 46.4 436 46.4Q431.5 46.4 428.7 49.7Q425.8 53 425.8 58.4Q425.8 63.8 428.7 67.2Q431.5 70.6 436 70.6ZM447.8 78 445.6 69.4H446.3V48.6H445.6V23.5H454.9V78ZM481.3 78.8Q475.5 78.8 471.2 76.3Q466.9 73.8 464.4 69.2Q462 64.6 462 58.6Q462 52.4 464.4 47.8Q466.9 43.2 471.2 40.6Q475.5 38.1 481.3 38.1Q487.1 38.1 491.5 40.7Q495.8 43.3 498.2 47.9Q500.6 52.5 500.6 58.5Q500.6 59.2 500.6 59.9Q500.6 60.6 500.5 61.2H470.2V53.8H493.6L491.7 58Q491.7 52.5 489.1 49Q486.6 45.4 481.4 45.4Q476.6 45.4 473.9 48.4Q471.1 51.3 471.1 56.1V60.3Q471.1 65.3 473.9 68.2Q476.6 71.1 481.5 71.1Q485.9 71.1 488.4 69.3Q490.8 67.4 492.6 64.7L499.2 68.7Q496.6 73.7 492.2 76.2Q487.8 78.8 481.3 78.8ZM480.7 33.7 476.2 29 488.6 17.6 493.2 22.2ZM507.6 78V39H514.6L516.5 46.1L513.8 46.2Q515.9 43.7 518.4 41.9Q520.8 40.1 523.6 39.1Q526.5 38.1 529.5 38.1Q533.6 38.1 536 39.4Q538.4 40.8 539.6 43.2Q540.7 45.5 541.1 48.4Q541.4 51.4 541.4 54.5V78H532.2V53.7Q532.2 49.8 530.5 48.4Q528.9 47.1 526.6 47.1Q523.4 47.1 520.3 49.1Q517.3 51.1 515.6 54.1L514.9 49H516.9V78ZM556.7 78V53.7Q556.7 49.8 555.1 48.4Q553.4 47.1 551.2 47.1Q547.9 47.1 544.9 49.1Q541.8 51.1 540.2 54.1L538.4 46.2Q540.5 43.7 542.9 41.9Q545.4 40.1 548.2 39.1Q551 38.1 554.1 38.1Q558.2 38.1 560.6 39.4Q563 40.8 564.1 43.2Q565.3 45.5 565.6 48.4Q566 51.4 566 54.5V78ZM584.6 78H575.4V39H584.6ZM574.2 26.8Q574.2 24.2 575.7 22.6Q577.3 21 580 21Q582.6 21 584.2 22.6Q585.8 24.2 585.8 26.8Q585.8 29.4 584.2 31Q582.6 32.6 580 32.6Q577.3 32.6 575.7 31Q574.2 29.4 574.2 26.8ZM611.3 78.8Q605.5 78.8 601.2 76.3Q596.9 73.8 594.4 69.2Q592 64.6 592 58.6Q592 52.4 594.4 47.8Q596.9 43.2 601.2 40.6Q605.5 38.1 611.3 38.1Q617.1 38.1 621.5 40.7Q625.8 43.3 628.2 47.9Q630.6 52.5 630.6 58.5Q630.6 59.2 630.6 59.9Q630.6 60.6 630.5 61.2H600.2V53.8H623.6L621.7 58Q621.7 52.5 619.1 49Q616.6 45.4 611.4 45.4Q606.6 45.4 603.9 48.4Q601.1 51.3 601.1 56.1V60.3Q601.1 65.3 603.9 68.2Q606.6 71.1 611.5 71.1Q615.9 71.1 618.4 69.3Q620.8 67.4 622.6 64.7L629.2 68.7Q626.6 73.7 622.2 76.2Q617.8 78.8 611.3 78.8Z" fill="#FFFFFF"/><circle cx="116.4" cy="26.8" r="7.9" fill="#E0115F"/></svg>Formations de Dan Ilunga · Kinshasa, RD Congo</div>
     <div>WhatsApp : <a href="https://wa.me/21652423873">+216 52 423 873</a><br>E-mail : ilungadaan@gmail.com<br>M-Pesa : +243 839 332 214 · Orange Money : +243 856 698 488</div>
   </div>
 </footer>
@@ -529,7 +554,7 @@ const kindName={learn:'Leçon',check:'Vérifiez vos connaissances',answer:'Corri
 let CAT=[];const DATA={},CONTENT={},flat={},order={};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const tob64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
-const LOCK=`<svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" fill="#e0115f22" stroke="#e0115f" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" stroke="#e0115f" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" fill="#e0115f"/></svg>`;
+const LOCK=`<svg viewBox="0 0 44 44" fill="none"><rect x="9" y="19" width="26" height="19" rx="5" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" style="stroke:var(--trait)" stroke-width="2.5"/><circle cx="22" cy="28" r="2.5" style="fill:var(--trait)"/></svg>`;
 
 /* ---------- données ---------- */
 async function loadCourse(id){
@@ -555,15 +580,26 @@ const isOpen=id=>!!CONTENT[id];
 const nDone=id=>Object.keys(done).filter(k=>k.startsWith(id+'-')).length;
 const pctOf=c=>Math.min(100,Math.round(nDone(c.id)/c.pages*100));
 
+/* ---------- domaines : une couleur et un signe chacun ---------- */
+const DOM={'Bureautique':'bureau','Langues':'langues','Web et programmation':'web','Foi chrétienne':'foi'};
+const dom=k=>DOM[k]||'autre';
+const SIGNE={
+ bureau:'<circle cx="38" cy="29" r="9"/><rect x="27" y="45" width="20" height="13" rx="3"/><rect x="51" y="45" width="20" height="13" rx="3"/><rect x="27" y="62" width="20" height="13" rx="3"/><rect x="51" y="62" width="20" height="13" rx="3"/>',
+ langues:'<circle cx="38" cy="29" r="9"/><path d="M33 45H65A7 7 0 0 1 72 52V61A7 7 0 0 1 65 68H46L34 79V68H33A7 7 0 0 1 26 61V52A7 7 0 0 1 33 45Z"/>',
+ web:'<circle cx="38" cy="29" r="9"/><path d="M29 47L43 60L29 73M50 73H70" fill="none" stroke="var(--dom)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+ foi:'<path d="M40 17C47 26 50 30 50 36A10 10 0 0 1 30 36C30 30 33 26 40 17Z"/><path d="M29 92V62A5 5 0 0 1 34 57H46A5 5 0 0 1 51 62V92Z"/>',
+ autre:'<circle cx="40" cy="30" r="10.5"/><path d="M29 92V57A11 11 0 0 1 51 57V92Z"/>'};
+const signe=k=>`<svg viewBox="12 8 78 84" aria-hidden="true"><path d="M12 8H48A42 42 0 0 1 48 92H12Z" fill="#fff"/><g style="fill:var(--dom)">${SIGNE[dom(k)]}</g></svg>`;
+
 /* ---------- accueil et catalogue ---------- */
 function card(c){
   const p=pctOf(c),open=!!store.get('idan-key-'+c.id,null),last=store.get('last-'+c.id,null);
-  return `<article class="fcard rv" data-cat="${esc(c.cat)}"><div class="chips"><span class="chip">${esc(c.cat)}</span><span class="chip n">${esc(c.level)}</span>${open?'<span class="chip ok">Accès ouvert</span>':'<span class="chip ok">9 dollars tout compris</span>'}</div>
+  return `<article class="fcard rv" data-cat="${esc(c.cat)}" data-dom="${dom(c.cat)}"><div class="fhead"><b>${esc(c.cat)}</b>${signe(c.cat)}</div><div class="in"><div class="chips"><span class="chip n">${esc(c.level)}</span>${open?'<span class="chip ok">Accès ouvert</span>':'<span class="chip n">9 dollars tout compris</span>'}</div>
    <h3>${esc(c.short)}</h3><p>${esc(c.sub)}</p>
    <div class="fstats"><span><b>${c.modules}</b>${esc(c.unitLabel.toLowerCase())}s</span><span><b>${c.pages}</b>pages</span><span><b>${c.evals}</b>évaluation${c.evals>1?'s':''}</span></div>
    ${open?`<div class="meter"><b data-w="${p}"></b></div><small style="color:var(--mute)">${p} % terminé</small>`:''}
    <div class="dots" aria-hidden="true">${c.units.map(u=>`<span title="${esc(u.l+' : '+u.t)}">${esc(u.n||u.l[0])}</span>`).join('')}</div>
-   <div class="cta" style="margin-top:6px"><a class="btn p" href="#${open&&last?last:c.id}">${open?(last?'Reprendre':'Commencer'):'Découvrir la formation'}</a></div></article>`;
+   <div class="cta" style="margin-top:6px"><a class="btn p" href="#${open&&last?last:c.id}">${open?(last?'Reprendre':'Commencer'):'Découvrir la formation'}</a></div></div></article>`;
 }
 function renderCards(){
   document.querySelectorAll('.cards').forEach(el=>el.innerHTML=CAT.map(card).join(''));
@@ -576,7 +612,7 @@ function renderCards(){
   $('nums').innerHTML=[[CAT.length,'formations en ligne'],[pages,'pages de cours'],[ev,'tests et examens corrigés'],[25,'apprenants formés']].map(([n,l])=>`<div class="rv"><b data-c="${n}">0</b><span>${l}</span></div>`).join('');
   watch();
 }
-function count(el){const n=+el.dataset.c,t0=performance.now(),D=1200;const s=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)};matchMedia('(prefers-reduced-motion:reduce)').matches?el.textContent=n:requestAnimationFrame(s)}
+function count(el){const n=+el.dataset.c,t0=performance.now(),D=1200;const s=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D));el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)};matchMedia('(prefers-reduced-motion:reduce)').matches?el.textContent=n:requestAnimationFrame(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll('[data-c]').forEach(count);el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(el)}),{threshold:.12});
 function watch(){document.querySelectorAll('.v.on .rv:not(.in)').forEach(el=>io.observe(el))}
 
@@ -604,8 +640,8 @@ $('r-copy').onclick=async()=>{try{await navigator.clipboard.writeText(reqText())
 /* ---------- page d'une formation ---------- */
 function renderCourse(id){
   const d=DATA[id],c=CAT.find(x=>x.id===id),open=isOpen(id),p=pctOf(c),last=store.get('last-'+id,null);
-  const first=order[id][0];
-  $('v-course').innerHTML=`<div class="chero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
+  const first=order[id][0];$('v-course').dataset.dom=dom(d.cat);
+  $('v-course').innerHTML=`<div class="chero"><div class="wrap">
     <div class="chips"><span class="chip">${esc(d.cat)}</span><span class="chip">${esc(d.level)}</span><span class="chip">${c.modules} ${esc(c.unitLabel.toLowerCase())}s</span><span class="chip">${c.pages} pages</span><span class="chip">9 dollars · Meet compris</span></div>
     <h1>${esc(d.short)}</h1><p>${esc(d.sub)}</p>
     <div class="cta">${open?`<a class="btn p" href="#${last||first}">${last?'Reprendre la formation':'Commencer la formation'}</a>`:`<a class="btn p" href="#${first}">Lire l'introduction gratuite</a><a class="btn g" href="#demande-${id}">Demander un accès</a>`}</div></div></div>
@@ -626,7 +662,7 @@ function renderCourse(id){
 
 /* ---------- accompagnement Meet ---------- */
 const RESA_URL='https://calendar.app.google/jsFSZGo28tAK34eL9';
-const MEET_SVG='<svg viewBox="0 0 46 46" fill="none"><rect x="3" y="11" width="28" height="24" rx="6" fill="#3d7bff33" stroke="#3d7bff" stroke-width="2.5"/><path d="M31 19l11-7v22l-11-7z" fill="#e0115f33" stroke="#e0115f" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const MEET_SVG='<svg viewBox="0 0 46 46" fill="none"><rect x="3" y="11" width="28" height="24" rx="6" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5"/><path d="M31 19l11-7v22l-11-7z" style="fill:var(--dom);stroke:var(--trait)" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 function meetHref(ctx){return RESA_URL||('https://wa.me/21652423873?text='+encodeURIComponent('Bonjour Dan, je souhaite réserver mon créneau Meet : '+ctx+'.'))}
 function meetBox(d,u,ti){
   if(u.kind==='module'&&ti===u.topics.length-1){const ctx=`${d.short}, fin du ${u.label.toLowerCase()}`;
@@ -649,7 +685,7 @@ function renderSide(id,cur){
 function renderPage(tid){
   const f=flat[tid],id=f.c,d=DATA[id],u=f.u,t=f.t,ids=order[id],i=ids.indexOf(tid),prev=flat[ids[i-1]],next=flat[ids[i+1]],ti=u.topics.indexOf(t);
   const html=t.f?d.free[tid]:CONTENT[id]?.[tid];
-  const title=t.k==='intro'?u.title:t.t;
+  const title=t.k==='intro'?u.title:t.t;$('player').dataset.dom=dom(d.cat);
   $('page').innerHTML=`<div class="crumb"><a href="#accueil">Accueil</a>›<a href="#${id}">${esc(d.short)}</a>›<span>${esc(u.label)}</span></div>
    <div class="head"><span class="badge ${t.k}">${kindName[t.k]}</span><h1>${t.n?`<span>${esc(t.n)}</span>`:''}${esc(title)}</h1>
    <p>${esc(u.label)} · page ${ti+1} sur ${u.topics.length}</p><div class="pbar"><b style="width:0"></b></div></div>
@@ -670,7 +706,7 @@ function renderPage(tid){
 
 /* ---------- effets ---------- */
 let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
-function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cols=['#e0115f','#ff4d8d','#3d7bff','#f2c55c','#4fd39a','#fff'];
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cols=['#e0115f','#1b45a8','#9a3412','#0b6b50','#5b2a9d','#fff'];
   for(let k=0;k<40;k++){const s=document.createElement('span');s.className='conf';const a=Math.random()*Math.PI*2,r=140+Math.random()*260;
     s.style.cssText=`background:${cols[k%6]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+120}px;--r:${Math.random()*720}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}}
 
@@ -741,7 +777,13 @@ async function route(){
   }
   document.title=title;window.scrollTo(0,0);$('view').focus({preventScroll:true});watch();
 }
-$('menu').onclick=()=>{const s=$('side').classList.toggle('show');$('menu').setAttribute('aria-expanded',s)};
+function navOpen(o){$('tabs').classList.toggle('show',o);$('burger').setAttribute('aria-expanded',o);$('burger').setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');$('scrim').hidden=!o;if(o){$('side').classList.remove('show');$('menu').setAttribute('aria-expanded','false')}}
+$('burger').onclick=()=>navOpen(!$('tabs').classList.contains('show'));
+$('scrim').onclick=()=>navOpen(false);
+$('tabs').addEventListener('click',e=>{if(e.target.closest('a'))navOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tabs').classList.contains('show')){navOpen(false);$('burger').focus()}});
+matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)navOpen(false)});
+$('menu').onclick=()=>{const s=$('side').classList.toggle('show');$('menu').setAttribute('aria-expanded',s);if(s)navOpen(false)};
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey||!$('player').classList.contains('on'))return;if(e.key==='ArrowRight')$('next')?.click();if(e.key==='ArrowLeft')$('prev')?.click()});
 addEventListener('hashchange',route);
 
