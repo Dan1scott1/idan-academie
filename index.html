@@ -449,7 +449,7 @@ function reqText(){
 }
 function updReq(){const t=reqText();$('r-prev').textContent=t;$('r-wa').href='https://wa.me/21652423873?text='+encodeURIComponent(t);$('r-em').href='mailto:ilungadaan@gmail.com?subject='+encodeURIComponent('Demande d\'accès : '+$('r-form').value)+'&body='+encodeURIComponent(t)}
 $('reqf').addEventListener('input',updReq);$('reqf').addEventListener('submit',e=>e.preventDefault());
-const APPS_URL='';
+const APPS_URL='https://script.google.com/macros/s/AKfycby5QSeWiRLt9XrAeVz-7pzKQbkfz9wx6U1NX3wDKvGSIbKy0GmlsPwPfidmpisE0Vflvw/exec';
 if(APPS_URL){const s=$('r-send');s.style.display='';$('r-mail').required=true;const ph=document.querySelector('#v-demande .phead p');if(ph)ph.textContent="Remplissez ce formulaire et envoyez votre demande. Je reçois tout de suite un e-mail, et vous recevez une confirmation.";$('r-wa').textContent='Ou par WhatsApp';$('r-em').style.display='none';
  s.onclick=async()=>{const v=id=>$(id).value.trim(),out=$('copied');
   if(!v('r-nom')){out.textContent='Indiquez votre nom complet.';$('r-nom').focus();return}
