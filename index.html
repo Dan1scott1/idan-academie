@@ -456,6 +456,11 @@ footer a{color:#fff}
 .avis .who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
 .avis .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--band2);flex:none}
 .avis .who b{display:block}.avis .who small{color:var(--mute)}
+.merci{display:grid;gap:12px;justify-items:start;animation:rin .4s ease;outline:none}
+.merci>.ico{width:56px;height:56px;color:#2fbf71}
+.merci h2{margin:0;font-size:32px}.merci p{margin:0;color:var(--mute)}
+.merci .st{color:light-dark(#b96a00,#ffb35c);font-size:24px;letter-spacing:3px}
+.merci .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .avis-empty{background:var(--panel);border-radius:18px;padding:22px;border:1px dashed var(--line);color:var(--mute)}
 .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
 .stars input{position:absolute;opacity:0;width:1px;height:1px}
@@ -685,7 +690,7 @@ const ICO={
  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'
 };
 function ic(n,c){return ICO[n]?`<svg class="ico${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`:''}
-const BTN_ICO=[['Continuer','arrow',1],['Retour','back'],['Voir les formations','grid'],['Voir tous les avis','star'],['Demander un accès','key'],['Je commence','arrow',1],['Découvrir la formation','arrow',1],['Voir les formations','arrow',1],['Lire l','book'],['Commencer','play'],['Reprendre','play'],['Déverrouiller','lock'],['Recevoir mon code','mail'],['Se connecter','key'],['Me connecter','key'],['Se déconnecter','back'],['Mon espace','user'],['Ouvrir','arrow',1],['Entrer mon mot de passe','lock'],['Envoyer','send'],['Réserver','cal'],['Copier','copy'],['Numéro copié','check'],['Être prévenu','bell'],['Ou par WhatsApp','chat'],['‹ Tous les domaines','back'],['Oui','check'],['Préparer','send']];
+const BTN_ICO=[['Continuer','arrow',1],['Retour','back'],['Voir les formations','grid'],['Voir tous les avis','star'],['Demander un accès','key'],['Je commence','arrow',1],['Découvrir la formation','arrow',1],['Voir les formations','arrow',1],['Lire l','book'],['Commencer','play'],['Reprendre','play'],['Déverrouiller','lock'],['Recevoir mon code','mail'],['Se connecter','key'],['Me connecter','key'],['Se déconnecter','back'],['Mon espace','user'],['Ouvrir','arrow',1],['Entrer mon mot de passe','lock'],['Envoyer','send'],['Réserver','cal'],['Copier','copy'],['Numéro copié','check'],['Être prévenu','bell'],['Recommander','chat'],['Ou par WhatsApp','chat'],['‹ Tous les domaines','back'],['Oui','check'],['Préparer','send']];
 function decorer(root){
   (root||document).querySelectorAll('.btn:not([data-ico])').forEach(b=>{const t=b.textContent.trim();const m=BTN_ICO.find(([k])=>t.startsWith(k));b.dataset.ico='1';if(!m||b.querySelector('svg'))return;
     if(m[2])b.insertAdjacentHTML('beforeend',ic(m[1]));else b.insertAdjacentHTML('afterbegin',ic(m[1]));if(t.startsWith('‹ ')){b.firstChild.nextSibling.textContent=t.slice(2)}});
@@ -992,6 +997,16 @@ function renderAvis(){
 }
 function loadAvis(){if(!APPS_URL){AVIS=[];renderAvis();return}
   fetch(APPS_URL+'?a=liste').then(r=>r.json()).then(d=>{AVIS=(d.avis||[]).filter(a=>a.note>=1&&a.note<=5);renderAvis()}).catch(()=>{AVIS=[];renderAvis()})}
+function merciAvis(nom,note,mail){
+  const pr=esc(nom.trim().split(/\s+/)[0]),f=$('avf');
+  const partage='https://wa.me/?text='+encodeURIComponent("J'ai suivi une formation sur iDan Académie avec Dan Ilunga, et je la recommande. Jetez un œil : "+BASE);
+  f.innerHTML=`<div class="merci" tabindex="-1">${ic('badge')}<h2>Merci, ${pr} !</h2><div class="st" aria-label="${note} sur 5">${stars(note)}</div>
+    <p>Votre avis compte beaucoup pour moi. Il m'aide à améliorer mes cours, et il aide les futurs apprenants à se lancer.</p>
+    <p>${/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?'Je vous ai envoyé un petit e-mail de remerciement. Vous serez prévenu dès que votre avis sera en ligne.':'Je le relis avec attention, et il apparaîtra bientôt sur cette page.'}</p>
+    <p>Vous connaissez quelqu'un que mes formations pourraient aider ? Parlez-lui d'iDan Académie.</p>
+    <div class="cta"><a class="btn p" target="_blank" rel="noopener" href="${partage}">Recommander à un ami</a><a class="btn o" href="#formations">Voir les formations</a></div></div>`;
+  const m=f.querySelector('.merci');m.scrollIntoView({behavior:'smooth',block:'center'});m.focus({preventScroll:true});
+}
 function fillAvisForm(){$('v-form').innerHTML=CAT.map(x=>`<option>${esc(x.short)}</option>`).join('')+'<option>Séance de formation en présentiel</option>'}
 $('v-send').onclick=async()=>{const b=$('v-send'),out=$('v-err'),v=id=>$(id).value.trim();
   const n=document.querySelector('input[name=vn]:checked');
@@ -1001,7 +1016,7 @@ $('v-send').onclick=async()=>{const b=$('v-send'),out=$('v-err'),v=id=>$(id).val
   if(!APPS_URL){out.textContent="L'envoi des avis n'est pas encore disponible.";return}
   b.disabled=true;b.textContent='Envoi en cours…';
   try{const rep=await (await fetch(APPS_URL,{method:'POST',body:new URLSearchParams({type:'avis',nom:v('v-nom'),formation:v('v-form'),note:n.value,commentaire:v('v-txt'),email:v('v-mail'),site:''})})).json();if(!rep.ok)throw new Error(rep.erreur||'refus');
-    out.textContent='Merci beaucoup ! Votre avis est envoyé. Il apparaîtra sur le site après relecture.';b.textContent='Avis envoyé';toast('Merci pour votre avis');burst()}
+    merciAvis(v('v-nom'),+n.value,v('v-mail'));toast('Merci pour votre avis');burst()}
   catch(e){b.disabled=false;b.textContent='Envoyer mon avis';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion et réessayez."}};
 
 /* ---------- routeur ---------- */
