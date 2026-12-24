@@ -871,7 +871,7 @@ if(APPS_URL){const s=$('r-send');s.style.display='';$('r-mail').required=true;co
   const c=CAT.find(x=>x.short===$('r-form').value);if(!c){out.textContent='Choisissez une formation.';return}
   if(!v('r-pnum')||!v('r-pref')){out.textContent="Indiquez le numéro qui a envoyé l'argent et la référence de la transaction.";(v('r-pnum')?$('r-pref'):$('r-pnum')).focus();return}
   s.disabled=true;s.textContent='Envoi en cours…';
-  try{await fetch(APPS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({nom:v('r-nom'),email:v('r-mail'),tel:v('r-tel'),formation:c.id,niveau:v('r-niv'),message:v('r-msg'),pmode:v('r-pmode'),pnum:v('r-pnum'),pref:v('r-pref'),site:''})});
+  try{const rep=await (await fetch(APPS_URL,{method:'POST',body:new URLSearchParams({nom:v('r-nom'),email:v('r-mail'),tel:v('r-tel'),formation:c.id,niveau:v('r-niv'),message:v('r-msg'),pmode:v('r-pmode'),pnum:v('r-pnum'),pref:v('r-pref'),site:''})})).json();if(!rep.ok)throw new Error(rep.erreur||'refus');
    out.textContent='Merci ! Votre demande est envoyée. Je vérifie votre paiement et vous recevez votre accès par e-mail. Pensez à regarder dans les spams.';s.textContent='Demande envoyée';toast('Demande envoyée');burst()}
   catch(e){s.disabled=false;s.textContent='Envoyer ma demande';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion, ou écrivez-moi à ilungadaan@gmail.com."}}}
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Numéro copié'}catch(e){b.textContent=b.dataset.cp}});
@@ -1000,7 +1000,7 @@ $('v-send').onclick=async()=>{const b=$('v-send'),out=$('v-err'),v=id=>$(id).val
   if(v('v-txt').length<10){out.textContent='Écrivez quelques mots sur votre expérience.';$('v-txt').focus();return}
   if(!APPS_URL){out.textContent="L'envoi des avis n'est pas encore disponible.";return}
   b.disabled=true;b.textContent='Envoi en cours…';
-  try{await fetch(APPS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'avis',nom:v('v-nom'),formation:v('v-form'),note:n.value,commentaire:v('v-txt'),email:v('v-mail'),site:''})});
+  try{const rep=await (await fetch(APPS_URL,{method:'POST',body:new URLSearchParams({type:'avis',nom:v('v-nom'),formation:v('v-form'),note:n.value,commentaire:v('v-txt'),email:v('v-mail'),site:''})})).json();if(!rep.ok)throw new Error(rep.erreur||'refus');
     out.textContent='Merci beaucoup ! Votre avis est envoyé. Il apparaîtra sur le site après relecture.';b.textContent='Avis envoyé';toast('Merci pour votre avis');burst()}
   catch(e){b.disabled=false;b.textContent='Envoyer mon avis';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion et réessayez."}};
 
