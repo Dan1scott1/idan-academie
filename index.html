@@ -753,6 +753,7 @@ const signe=k=>`<svg viewBox="12 8 78 84" aria-hidden="true"><path d="M12 8H48A4
 
 /* ---------- accueil et catalogue ---------- */
 const OUTIL={word:['Word','#2b579a'],excel:['Excel','#1d6f42'],access:['Access','#a4373a'],powerpoint:['PowerPoint','#c43e1c'],outlook:['Outlook','#0a64ad']};
+function teinter(el,id){const c=CAT.find(x=>x.id===id);if(!el||!c)return;el.dataset.dom=dom(c.cat);const o=OUTIL[id];if(o)el.style.setProperty('--dom',o[1]);else el.style.removeProperty('--dom')}
 function card(c){
   const p=pctOf(c),open=!!store.get('idan-key-'+c.id,null),last=store.get('last-'+c.id,null);
   const o=OUTIL[c.id];
@@ -833,6 +834,7 @@ $('r-copy').onclick=async()=>{try{await navigator.clipboard.writeText(reqText())
 function renderCourse(id){
   const d=DATA[id],c=CAT.find(x=>x.id===id),open=isOpen(id),p=pctOf(c),last=store.get('last-'+id,null);
   const first=order[id][0];$('v-course').dataset.dom=dom(d.cat);
+  teinter($('v-course'),id);
   $('v-course').innerHTML=`<div class="chero"><div class="wrap">
     <div class="chips"><span class="chip">${esc(d.cat)}</span><span class="chip">${esc(d.level)}</span><span class="chip">${c.modules} ${esc(c.unitLabel.toLowerCase())}s</span><span class="chip">${c.pages} pages</span><span class="chip">9 dollars · Meet compris</span></div>
     <h1>${esc(d.short)}</h1><p>${esc(d.sub)}</p>
@@ -876,6 +878,7 @@ function renderPage(tid){
   const f=flat[tid],id=f.c,d=DATA[id],u=f.u,t=f.t,ids=order[id],i=ids.indexOf(tid),prev=flat[ids[i-1]],next=flat[ids[i+1]],ti=u.topics.indexOf(t);
   const html=t.f?d.free[tid]:CONTENT[id]?.[tid];
   const title=t.k==='intro'?u.title:t.t;$('player').dataset.dom=dom(d.cat);
+  teinter($('player'),id);
   $('page').innerHTML=`<div class="crumb"><a href="#domaine-${slugD(CAT.find(c=>c.id===id)?.cat||'')}">${esc(CAT.find(c=>c.id===id)?.cat||'Formations')}</a>›<a href="#${id}">${esc(d.short)}</a>›<span>${esc(u.label)}</span></div>
    <div class="head"><span class="badge ${t.k}">${kindName[t.k]}</span><h1>${t.n?`<span>${esc(t.n)}</span>`:''}${esc(title)}</h1>
    <p>${esc(u.label)} · page ${ti+1} sur ${u.topics.length}</p><div class="pbar"><b style="width:0"></b></div></div>
