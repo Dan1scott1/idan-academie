@@ -48,5 +48,15 @@
     "src": "sources/python.md",
     "doc": "920c7d15-7a96-4a95-9d4a-2973c0621c35",
     "salt": "zypTbxiry7AYHjH/RbJANA=="
+  },
+  {
+    "id": "powerpoint",
+    "short": "Microsoft PowerPoint",
+    "sub": "Du niveau débutant au niveau expert. Vous créez des présentations claires et cohérentes, avec vos propres modèles, des graphiques lisibles et des animations utiles. Vous apprenez aussi à présenter avec assurance.",
+    "cat": "Bureautique",
+    "level": "Débutant à expert",
+    "src": "sources/powerpoint.md",
+    "doc": "fef39221-176e-4e72-9d79-636271e0e49c",
+    "salt": "ZgNg25qdITQ7IqJUSasO0Q=="
   }
 ]
