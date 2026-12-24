@@ -236,7 +236,8 @@ footer a{color:#ffd0e1}
       <label>Votre niveau actuel<select id="r-niv"><option>Je débute complètement</option><option>Je connais les bases</option><option>J'ai déjà un bon niveau</option></select></label>
       <label>Message (facultatif)<textarea id="r-msg" placeholder="Vos disponibilités, vos questions…"></textarea></label>
       <div><b style="font-size:15px">Votre message</b><div class="preview" id="r-prev"></div></div>
-      <div class="send"><a class="btn wa" id="r-wa" href="https://wa.me/21652423873">Envoyer par WhatsApp</a><a class="btn o" id="r-em" href="mailto:ilungadaan@gmail.com">Envoyer par e-mail</a><button class="btn o" type="button" id="r-copy">Copier le message</button></div>
+      <input id="r-site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;opacity:0">
+      <div class="send"><button class="btn p" type="button" id="r-send" style="display:none">Envoyer ma demande</button><a class="btn wa" id="r-wa" href="https://wa.me/21652423873">Envoyer par WhatsApp</a><a class="btn o" id="r-em" href="mailto:ilungadaan@gmail.com">Envoyer par e-mail</a><button class="btn o" type="button" id="r-copy">Copier le message</button></div>
       <div id="copied" aria-live="polite"></div>
     </form>
     <aside class="side-note rv">
@@ -448,6 +449,16 @@ function reqText(){
 }
 function updReq(){const t=reqText();$('r-prev').textContent=t;$('r-wa').href='https://wa.me/21652423873?text='+encodeURIComponent(t);$('r-em').href='mailto:ilungadaan@gmail.com?subject='+encodeURIComponent('Demande d\'accès : '+$('r-form').value)+'&body='+encodeURIComponent(t)}
 $('reqf').addEventListener('input',updReq);$('reqf').addEventListener('submit',e=>e.preventDefault());
+const APPS_URL='';
+if(APPS_URL){const s=$('r-send');s.style.display='';$('r-mail').required=true;const ph=document.querySelector('#v-demande .phead p');if(ph)ph.textContent="Remplissez ce formulaire et envoyez votre demande. Je reçois tout de suite un e-mail, et vous recevez une confirmation.";$('r-wa').textContent='Ou par WhatsApp';$('r-em').style.display='none';
+ s.onclick=async()=>{const v=id=>$(id).value.trim(),out=$('copied');
+  if(!v('r-nom')){out.textContent='Indiquez votre nom complet.';$('r-nom').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('r-mail'))){out.textContent='Indiquez une adresse e-mail valide. Votre accès sera envoyé à cette adresse.';$('r-mail').focus();return}
+  const c=CAT.find(x=>x.short===$('r-form').value);if(!c){out.textContent='Choisissez une formation.';return}
+  s.disabled=true;s.textContent='Envoi en cours…';
+  try{await fetch(APPS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({nom:v('r-nom'),email:v('r-mail'),tel:v('r-tel'),formation:c.id,niveau:v('r-niv'),message:v('r-msg'),site:$('r-site').value})});
+   out.textContent='Merci ! Votre demande est envoyée. Vous allez recevoir un e-mail de confirmation. Pensez à regarder dans les spams.';s.textContent='Demande envoyée';toast('Demande envoyée');burst()}
+  catch(e){s.disabled=false;s.textContent='Envoyer ma demande';out.textContent="L'envoi n'a pas marché. Vérifiez votre connexion, ou envoyez votre demande par WhatsApp."}}}
 $('r-copy').onclick=async()=>{try{await navigator.clipboard.writeText(reqText());$('copied').textContent='Message copié. Collez-le dans WhatsApp ou dans votre e-mail.'}catch(e){$('copied').textContent='La copie a été refusée. Sélectionnez le texte du message et copiez-le.'}};
 
 /* ---------- page d'une formation ---------- */
