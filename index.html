@@ -134,7 +134,7 @@ footer a{color:#ffd0e1}
         <span class="ring"></span>
         <img src="dan.jpg" alt="Dan Ilunga, formateur">
         <div class="tag t1">Licence en informatique<small>Business Information System</small></div>
-        <div class="tag t2">15 apprenants formés<small>en séances pratiques</small></div>
+        <div class="tag t2">25 apprenants formés<small>en séances pratiques</small></div>
         <div class="tag t3">Excel et Access<small>niveau avancé</small></div>
       </div>
     </div>
@@ -435,7 +435,7 @@ function card(c){
 function renderCards(){
   document.querySelectorAll('.cards').forEach(el=>el.innerHTML=CAT.map(card).join(''));
   const pages=CAT.reduce((a,c)=>a+c.pages,0),ev=CAT.reduce((a,c)=>a+c.evals,0);
-  $('nums').innerHTML=[[CAT.length,'formations en ligne'],[pages,'pages de cours'],[ev,'tests et examens corrigés'],[15,'apprenants formés en présentiel']].map(([n,l])=>`<div class="rv"><b data-c="${n}">0</b><span>${l}</span></div>`).join('');
+  $('nums').innerHTML=[[CAT.length,'formations en ligne'],[pages,'pages de cours'],[ev,'tests et examens corrigés'],[25,'apprenants formés']].map(([n,l])=>`<div class="rv"><b data-c="${n}">0</b><span>${l}</span></div>`).join('');
   watch();
 }
 function count(el){const n=+el.dataset.c,t0=performance.now(),D=1200;const s=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)};matchMedia('(prefers-reduced-motion:reduce)').matches?el.textContent=n:requestAnimationFrame(s)}
