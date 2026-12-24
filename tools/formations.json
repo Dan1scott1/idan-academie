@@ -6,8 +6,24 @@
     "cat": "Bureautique",
     "level": "Débutant à expert",
     "src": "sources/access.md",
-    "doc": "ada5dcf6-8340-4181-8b1c-8c06c2719193",
-    "salt": "2ZNA4nwo7EzbYoJWqiefLw=="
+    "salt": "2ZNA4nwo7EzbYoJWqiefLw==",
+    "fiche": {
+      "objectifs": "Concevoir et faire vivre une vraie base de données de gestion commerciale avec Access 2016, de la première table jusqu'à l'automatisation en VBA.",
+      "competences": [
+        "Concevoir des tables et leurs relations",
+        "Écrire des requêtes de sélection, d'action et en SQL",
+        "Créer des formulaires et des états professionnels",
+        "Automatiser avec les macros et le code VBA",
+        "Sécuriser et partager une base"
+      ],
+      "prerequis": "Savoir utiliser un ordinateur sous Windows : ouvrir un logiciel, enregistrer un fichier, utiliser la souris et le clavier. Aucune connaissance d'Access n'est demandée.",
+      "public": "Assistants, gestionnaires, comptables, étudiants et entrepreneurs qui veulent organiser leurs données.",
+      "duree": "Environ 40 heures, à votre rythme",
+      "formateur": "Dan Ilunga",
+      "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
+      "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
+      "tarif": "9 dollars, tout compris"
+    }
   },
   {
     "id": "anglais",
@@ -16,8 +32,24 @@
     "cat": "Langues",
     "level": "Débutant",
     "src": "sources/anglais.md",
-    "doc": "957bc848-30c1-437e-b000-3eb29b7c7a41",
-    "salt": "KmPCki/ZhZPZPYnlKncmXw=="
+    "salt": "KmPCki/ZhZPZPYnlKncmXw==",
+    "fiche": {
+      "objectifs": "Comprendre, parler, lire et écrire l'anglais du quotidien en quatorze jours, avec une prononciation travaillée dès le départ.",
+      "competences": [
+        "Se présenter et tenir une conversation simple",
+        "Employer les temps courants du présent, du passé et du futur",
+        "Maîtriser un vocabulaire utile de 280 mots",
+        "Prononcer les sons difficiles pour un francophone",
+        "Construire des phrases correctes"
+      ],
+      "prerequis": "Aucun. La formation part de zéro.",
+      "public": "Débutants complets, élèves, étudiants et professionnels qui ont besoin de l'anglais au quotidien.",
+      "duree": "14 jours, environ une heure par jour",
+      "formateur": "Dan Ilunga",
+      "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
+      "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
+      "tarif": "9 dollars, tout compris"
+    }
   },
   {
     "id": "excel",
@@ -26,8 +58,24 @@
     "cat": "Bureautique",
     "level": "Débutant à expert",
     "src": "sources/excel.md",
-    "doc": "de61102f-81be-4a97-8447-a4704883d4f3",
-    "salt": "t7CgjJvf3Ie5Wt7Uli7L2A=="
+    "salt": "t7CgjJvf3Ie5Wt7Uli7L2A==",
+    "fiche": {
+      "objectifs": "Maîtriser Excel du premier tableau jusqu'aux tableaux de bord et aux macros, avec les chiffres réels d'une entreprise.",
+      "competences": [
+        "Créer et mettre en forme des tableaux propres",
+        "Utiliser les formules et les fonctions essentielles et avancées",
+        "Gérer des listes de données, filtres et tris",
+        "Construire des graphiques et des tableaux croisés dynamiques",
+        "Automatiser des tâches avec les macros"
+      ],
+      "prerequis": "Savoir utiliser un ordinateur sous Windows. Aucune connaissance d'Excel n'est demandée.",
+      "public": "Assistants, comptables, gestionnaires, étudiants et toute personne qui travaille avec des chiffres.",
+      "duree": "Environ 25 heures, à votre rythme",
+      "formateur": "Dan Ilunga",
+      "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
+      "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
+      "tarif": "9 dollars, tout compris"
+    }
   },
   {
     "id": "word",
@@ -36,8 +84,24 @@
     "cat": "Bureautique",
     "level": "Débutant à expert",
     "src": "sources/word.md",
-    "doc": "260d92f9-7d7a-4166-8c92-075079d0c7c0",
-    "salt": "2ApEEzyDmYSoIkn0S4orsg=="
+    "salt": "2ApEEzyDmYSoIkn0S4orsg==",
+    "fiche": {
+      "objectifs": "Produire avec Word des documents professionnels : courriers, rapports longs avec sommaire, publipostages et modèles.",
+      "competences": [
+        "Saisir et mettre en forme un texte proprement",
+        "Maîtriser la mise en page et l'impression",
+        "Utiliser les styles et la table des matières automatique",
+        "Réaliser un publipostage",
+        "Créer des modèles et des formulaires"
+      ],
+      "prerequis": "Savoir utiliser un ordinateur sous Windows. Aucune connaissance de Word n'est demandée.",
+      "public": "Secrétaires, assistants, étudiants, enseignants et toute personne qui rédige des documents.",
+      "duree": "Environ 20 heures, à votre rythme",
+      "formateur": "Dan Ilunga",
+      "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
+      "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
+      "tarif": "9 dollars, tout compris"
+    }
   },
   {
     "id": "python",
@@ -46,8 +110,24 @@
     "cat": "Web et programmation",
     "level": "Débutant à expert",
     "src": "sources/python.md",
-    "doc": "920c7d15-7a96-4a95-9d4a-2973c0621c35",
-    "salt": "zypTbxiry7AYHjH/RbJANA=="
+    "salt": "zypTbxiry7AYHjH/RbJANA==",
+    "fiche": {
+      "objectifs": "Apprendre à programmer en Python, des premières lignes jusqu'à l'automatisation d'un vrai rapport à partir de fichiers de ventes.",
+      "competences": [
+        "Écrire des programmes avec variables, conditions et boucles",
+        "Organiser son code en fonctions et en modules",
+        "Lire et écrire des fichiers CSV et JSON",
+        "Programmer en orienté objet",
+        "Automatiser un rapport et découvrir pandas"
+      ],
+      "prerequis": "Savoir utiliser un ordinateur et installer un logiciel. Aucune connaissance en programmation n'est demandée.",
+      "public": "Débutants curieux, étudiants, gestionnaires et professionnels qui veulent automatiser leur travail.",
+      "duree": "Environ 30 heures, à votre rythme",
+      "formateur": "Dan Ilunga",
+      "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
+      "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
+      "tarif": "9 dollars, tout compris"
+    }
   },
   {
     "id": "powerpoint",
@@ -56,7 +136,23 @@
     "cat": "Bureautique",
     "level": "Débutant à expert",
     "src": "sources/powerpoint.md",
-    "doc": "fef39221-176e-4e72-9d79-636271e0e49c",
-    "salt": "ZgNg25qdITQ7IqJUSasO0Q=="
+    "salt": "ZgNg25qdITQ7IqJUSasO0Q==",
+    "fiche": {
+      "objectifs": "Créer des présentations claires et cohérentes avec PowerPoint, et les présenter avec assurance devant un public.",
+      "competences": [
+        "Construire des diapositives lisibles",
+        "Créer un modèle avec le masque des diapositives",
+        "Illustrer avec images, icônes, SmartArt et graphiques",
+        "Utiliser transitions et animations avec mesure",
+        "Structurer un message et présenter en public"
+      ],
+      "prerequis": "Savoir utiliser un ordinateur sous Windows. Aucune connaissance de PowerPoint n'est demandée.",
+      "public": "Étudiants, enseignants, commerciaux, chefs de projet et toute personne qui doit présenter.",
+      "duree": "Environ 20 heures, à votre rythme",
+      "formateur": "Dan Ilunga",
+      "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
+      "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
+      "tarif": "9 dollars, tout compris"
+    }
   }
 ]
