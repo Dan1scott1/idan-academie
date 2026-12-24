@@ -1,0 +1,22 @@
+[
+  {
+    "id": "access",
+    "short": "Microsoft Access 2016",
+    "sub": "Du niveau débutant au niveau expert. Vous créez une vraie base de gestion commerciale, avec ses tables, ses requêtes, ses formulaires, ses factures, ses macros et son code VBA.",
+    "cat": "Bureautique",
+    "level": "Débutant à expert",
+    "src": "sources/access.md",
+    "doc": "ada5dcf6-8340-4181-8b1c-8c06c2719193",
+    "salt": "2ZNA4nwo7EzbYoJWqiefLw=="
+  },
+  {
+    "id": "anglais",
+    "short": "Anglais pour débutants",
+    "sub": "Quatorze jours pour comprendre, parler, lire et écrire. Chaque jour, vous apprenez vingt mots utiles et vous travaillez un son difficile pour un francophone.",
+    "cat": "Langues",
+    "level": "Débutant",
+    "src": "sources/anglais.md",
+    "doc": "957bc848-30c1-437e-b000-3eb29b7c7a41",
+    "salt": "KmPCki/ZhZPZPYnlKncmXw=="
+  }
+]
