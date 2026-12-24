@@ -18,5 +18,35 @@
     "src": "sources/anglais.md",
     "doc": "957bc848-30c1-437e-b000-3eb29b7c7a41",
     "salt": "KmPCki/ZhZPZPYnlKncmXw=="
+  },
+  {
+    "id": "excel",
+    "short": "Microsoft Excel",
+    "sub": "Du niveau débutant au niveau expert. Vous apprenez les formules, les fonctions, les graphiques, les tableaux croisés dynamiques et les macros, avec les vrais chiffres d'une entreprise.",
+    "cat": "Bureautique",
+    "level": "Débutant à expert",
+    "src": "sources/excel.md",
+    "doc": "de61102f-81be-4a97-8447-a4704883d4f3",
+    "salt": "t7CgjJvf3Ie5Wt7Uli7L2A=="
+  },
+  {
+    "id": "word",
+    "short": "Microsoft Word",
+    "sub": "Du niveau débutant au niveau expert. Vous produisez des courriers, des rapports longs avec sommaire, des publipostages et des modèles propres, comme un professionnel.",
+    "cat": "Bureautique",
+    "level": "Débutant à expert",
+    "src": "sources/word.md",
+    "doc": "260d92f9-7d7a-4166-8c92-075079d0c7c0",
+    "salt": "2ApEEzyDmYSoIkn0S4orsg=="
+  },
+  {
+    "id": "python",
+    "short": "Programmation Python",
+    "sub": "Du niveau débutant au niveau expert. Vous écrivez vos premiers programmes, puis vous automatisez de vrais rapports à partir de fichiers de ventes. Aucune connaissance préalable n'est demandée.",
+    "cat": "Web et programmation",
+    "level": "Débutant à expert",
+    "src": "sources/python.md",
+    "doc": "920c7d15-7a96-4a95-9d4a-2973c0621c35",
+    "salt": "zypTbxiry7AYHjH/RbJANA=="
   }
 ]
