@@ -2,6 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(window.location.href)}catch(e){}}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gZvmvhJ3FOvKr76EHRYq6OpHU4jKVO3S9Em6zB+Tx20=' 'sha256-mJ3/E5hWiu3pczpszxNkj24RLQibH1r6o0LjdFGlpqs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iDan Académie</title>
 <meta name="claude:search" content="iDan Académie est la plateforme de formations en ligne de Dan Ilunga, formateur à Kinshasa, ouverte à tous les domaines utiles pour le travail et pour la vie. On y parcourt un catalogue de formations du niveau débutant au niveau expert, on se connecte avec son e-mail pour ouvrir une formation, puis on suit des pages numérotées avec exercices, corrigés et progression. Bleu nuit et magenta, un D en forme de porte ouverte, une couleur par domaine, comme une académie en ligne de type NetAcad.">
@@ -801,6 +804,7 @@ h1,h2,h3{letter-spacing:-.01em}
 #pg-corps th,#pg-corps td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 #pg-corps th{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 </style>
+<style>.dcard dd.ctrl{color:#ff86ab;font-weight:700}</style>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -890,8 +894,8 @@ function majNav(){const n=$('nav-compte');if(!n)return;const t=SES?'Mon espace':
 async function appliquerSession(r){
   SES={token:r.token,email:r.email,nom:r.nom||'',role:r.role||'apprenant'};store.set(SES_KEY,SES);SESDATA=r;
   const ok=new Set();
-  for(const f of r.formations||[]){ok.add(f.id);
-    if(!CONTENT[f.id]||store.get('idan-cle-'+f.id,null)!==f.cle){try{await loadCourse(f.id);await unlock(f.id,f.cle);store.set('idan-cle-'+f.id,f.cle)}catch(e){}}}
+  for(const f of r.formations||[]){ok.add(f.id);const cles=(f.cles&&f.cles.length)?f.cles:[f.cle];
+    if(!CONTENT[f.id]||!cles.includes(store.get('idan-cle-'+f.id,null))){await loadCourse(f.id).catch(()=>{});for(const k of cles){try{await unlock(f.id,k);store.set('idan-cle-'+f.id,k);break}catch(e){}}}}
   CAT.forEach(c=>{if(!ok.has(c.id)){store.del('idan-key-'+c.id);store.del('idan-cle-'+c.id);delete CONTENT[c.id]}});
   for(const [fid,ids] of Object.entries(r.progression||{}))(ids||[]).forEach(t=>{if(t)done[t]=1});
   store.set(KEY,done);majNav();
@@ -1154,7 +1158,7 @@ async function renderCompte(){
   $('cpt-sous').textContent='Votre tableau de bord : vos formations, votre progression, vos demandes, vos résultats et vos attestations.';
   const D=SESDATA||{};const mes=CAT.filter(x=>CONTENT[x.id]);
   const adm=SES.role==='admin'||SES.role==='formateur';
-  c.innerHTML=`<div class="cpt-top"><div><small>Connecté avec</small><b>${esc(SES.email)}</b></div><div style="display:flex;gap:10px;flex-wrap:wrap">${adm?'<a class="btn p" href="#admin">Espace administrateur</a>':''}<button class="btn o" type="button" id="cpt-out">Se déconnecter</button></div></div>
+  c.innerHTML=`<div class="cpt-top"><div><small>Connecté avec</small><b>${esc(SES.email)}</b></div><div style="display:flex;gap:10px;flex-wrap:wrap">${adm?'<a class="btn p" href="#admin">Espace administrateur</a>':''}<button class="btn o" type="button" id="cpt-out">Se déconnecter</button><button class="btn o" type="button" id="cpt-out-tout">Déconnecter tous mes appareils</button></div></div>
   ${(D.annonces||[]).length?`<section class="dash-sec" style="margin-top:30px"><h2>${ic('bell')}Annonces</h2>${D.annonces.map(a=>`<div class="annonce"><small>${esc(a.date)}${a.formation!=='toutes'?' · '+esc((CAT.find(x=>x.id===a.formation)||{}).short||''):''}</small><b>${esc(a.titre)}</b><p>${esc(a.message)}</p></div>`).join('')}</section>`:''}
   <section class="dash-sec" style="margin-top:30px"><h2>${ic('book')}Mes formations</h2>
     ${mes.length?`<div class="cpt-grid">${mes.map(x=>{const a=avancement(x.id)||{faits:0,total:0,pct:0};const o=OUTIL[x.id];
@@ -1170,11 +1174,12 @@ async function renderCompte(){
   <section class="dash-sec"><h2>${ic('cal')}Mes séances Meet</h2><div class="dcard"><p style="margin:0">À la fin de chaque module, réservez votre échange individuel. Les tests et l'examen final se passent aussi sur Meet, sous surveillance. Le lien de la séance vous est envoyé par Google Agenda après la réservation.</p><div class="acts"><a class="btn p" target="_blank" rel="noopener" href="${esc(RESA_URL||meetHref('séance'))}">Réserver un créneau</a></div></div></section>
   <p style="color:var(--mute)">Une question ? Écrivez-moi sur <a href="https://wa.me/21652423873" style="color:var(--acc);font-weight:700">WhatsApp</a> ou consultez la page <a href="#assistance" style="color:var(--acc);font-weight:700">Assistance</a>.</p>`;
   $('cpt-out').onclick=()=>{deconnecter();toast('Vous êtes déconnecté.');renderCompte()};
+  $('cpt-out-tout').onclick=async()=>{if(!confirm('Fermer votre session sur tous vos appareils, y compris celui-ci ?'))return;try{await api('deco_tout',{token:SES.token})}catch(e){}deconnecter();toast('Toutes vos sessions sont fermées.');renderCompte()};
 }
 
 /* ---------- espace administrateur ---------- */
 let ADM={onglet:'tableau',cache:{}};
-const ONGLETS=[['tableau','Tableau de bord',1],['demandes','Paiements et demandes',1],['eleves','Apprenants',0],['evaluations','Évaluations',0],['attestations','Attestations',0],['avis','Témoignages',1],['annonces','Annonces',1],['liens','Liens',0]];
+const ONGLETS=[['tableau','Tableau de bord',1],['demandes','Paiements et demandes',1],['eleves','Apprenants',0],['evaluations','Évaluations',0],['attestations','Attestations',0],['avis','Témoignages',1],['annonces','Annonces',1],['journal','Journal de sécurité',1],['liens','Liens',0]];
 async function admApi(a,params={}){const r=await api(a,{token:SES.token,...params});if(r.deconnecte){deconnecter();route()}return r}
 function renderAdmin(){
   const c=$('adm-corps');
@@ -1186,7 +1191,7 @@ function renderAdmin(){
   $('adm-titre').textContent=isA?'Espace administrateur':'Espace formateur';$('adm-sous').textContent=`Connecté en tant que ${SES.nom||SES.email}.`;
   c.innerHTML=`<div class="tabs-adm" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-o="${k}" aria-selected="${k===ADM.onglet}">${l}${k==='demandes'?'<span class="badge" id="adm-nb" hidden></span>':''}</button>`).join('')}</div><div id="adm-msg" class="adm-msg" aria-live="polite"></div><div id="adm-zone"><p style="color:var(--mute)">Chargement…</p></div>`;
   c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ADM.onglet=b.dataset.o;renderAdmin()});
-  ({tableau:admTableau,demandes:admDemandes,eleves:admEleves,evaluations:admEvaluations,attestations:admAttestations,avis:admAvis,annonces:admAnnonces,liens:admLiens})[ADM.onglet]();
+  ({tableau:admTableau,demandes:admDemandes,eleves:admEleves,evaluations:admEvaluations,attestations:admAttestations,avis:admAvis,annonces:admAnnonces,journal:admJournal,liens:admLiens})[ADM.onglet]();
 }
 const zone=()=>$('adm-zone');
 function msg(t,ok){const m=$('adm-msg');if(m){m.textContent=t;m.style.color=ok?'#2fbf71':'var(--lum)'}}
@@ -1216,23 +1221,28 @@ async function admDemandes(){
   const nb=r.demandes.filter(d=>d.statut==='Paiement à vérifier').length;const b=$('adm-nb');if(b){b.hidden=!nb;b.textContent=nb}
   zone().innerHTML=`<div class="mform" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><label>Afficher<select id="dm-f">${[['Paiement à vérifier','À vérifier'],['Accès activé','Validées'],['Inscription refusée','Refusées'],['toutes','Toutes']].map(([v,l])=>`<option value="${v}"${v===f?' selected':''}>${l}</option>`).join('')}</select></label><p style="margin:0;color:var(--mute)">Avant de valider, vérifiez sur votre téléphone que le montant et la référence correspondent bien.</p></div>
   ${L.length?L.map(d=>`<div class="dcard" data-ref="${esc(d.ref)}"><div class="dtop"><b>${esc(d.nom)} · ${esc(d.formation)}</b><span class="st-badge ${ST_CLS(d.statut)}">${esc(d.statut)}</span></div>
-    <dl><dt>Date</dt><dd>${esc(d.date)}</dd><dt>E-mail</dt><dd>${esc(d.email)}</dd><dt>Téléphone</dt><dd>${esc(d.tel||'non indiqué')}</dd><dt>Paiement</dt><dd><b>${esc(d.pmode||'?')}</b> depuis ${esc(d.pnum||'?')}</dd><dt>Référence</dt><dd><b>${esc(d.pref||'non indiquée')}</b></dd><dt>Niveau</dt><dd>${esc(d.niveau)}</dd>${d.message?`<dt>Message</dt><dd>${esc(d.message)}</dd>`:''}${d.motif?`<dt>Motif du refus</dt><dd>${esc(d.motif)}</dd>`:''}${d.par?`<dt>Traitée par</dt><dd>${esc(d.par)} le ${esc(d.traite)}</dd>`:''}</dl>
+    <dl><dt>Date</dt><dd>${esc(d.date)}</dd><dt>E-mail</dt><dd>${esc(d.email)}</dd><dt>Téléphone</dt><dd>${esc(d.tel||'non indiqué')}</dd><dt>Paiement</dt><dd><b>${esc(d.pmode||'?')}</b> depuis ${esc(d.pnum||'?')}</dd><dt>Référence</dt><dd><b>${esc(d.pref||'non indiquée')}</b></dd>${d.controle?`<dt>Contrôle</dt><dd class="ctrl">⚠ ${esc(d.controle)}</dd>`:''}<dt>Niveau</dt><dd>${esc(d.niveau)}</dd>${d.message?`<dt>Message</dt><dd>${esc(d.message)}</dd>`:''}${d.motif?`<dt>Motif du refus</dt><dd>${esc(d.motif)}</dd>`:''}${d.par?`<dt>Traitée par</dt><dd>${esc(d.par)} le ${esc(d.traite)}</dd>`:''}</dl>
     ${d.statut==='Paiement à vérifier'?`<div class="acts"><button class="btn p" data-v>Valider le paiement et activer l'accès</button></div><div class="acts"><input placeholder="Motif du refus (envoyé à la personne)" data-m><button class="btn o" data-r>Refuser</button></div>`:''}</div>`).join(''):'<p style="color:var(--mute)">Aucune demande dans cette catégorie.</p>'}`;
   $('dm-f').onchange=e=>{ADM.filtre=e.target.value;admDemandes()};
   zone().querySelectorAll('.dcard').forEach(card=>{const ref=card.dataset.ref;
-    const v=card.querySelector('[data-v]');if(v)v.onclick=async()=>{if(!confirm('Confirmez-vous avoir reçu ce paiement ? L\'accès sera activé et un e-mail de bienvenue envoyé.'))return;v.disabled=true;const x=await admApi('adm_valider',{ref});msg(x.ok?'Paiement validé, accès activé.':x.erreur,x.ok);admDemandes()};
+    const v=card.querySelector('[data-v]');if(v)v.onclick=async()=>{const d=L.find(y=>y.ref===ref);if(!confirm(`Avez-vous bien reçu 9 dollars par ${d.pmode||'Mobile Money'} avec la référence ${d.pref} ?\n\nL'accès sera activé et un e-mail de bienvenue envoyé.`))return;v.disabled=true;
+      let x=await admApi('adm_valider',{ref,montant:'1'});
+      if(!x.ok&&x.conflit&&confirm(`${x.erreur}\n\nUne même transaction ne paie qu'une seule inscription. Ne forcez que si vous êtes certain qu'il s'agit de deux paiements distincts. Forcer la validation ?`))x=await admApi('adm_valider',{ref,montant:'1',forcer:'1'});
+      msg(x.ok?'Paiement validé, accès activé.':x.erreur,x.ok);admDemandes()};
     const rb=card.querySelector('[data-r]');if(rb)rb.onclick=async()=>{const m=card.querySelector('[data-m]').value.trim();if(!m){msg('Indiquez le motif du refus.');return}if(!confirm('Refuser cette demande ? La personne recevra le motif par e-mail.'))return;rb.disabled=true;const x=await admApi('adm_refuser',{ref,motif:m});msg(x.ok?'Demande refusée, la personne est prévenue.':x.erreur,x.ok);admDemandes()}});
 }
 async function admEleves(){
   const r=await admApi('adm_eleves');if(!r.ok){zone().innerHTML=`<p>${esc(r.erreur)}</p>`;return}ADM.cache.eleves=r.eleves;
   const q=(ADM.q||'').toLowerCase();const L=r.eleves.filter(e=>!q||(e.nom+' '+e.email).toLowerCase().includes(q));
-  zone().innerHTML=`<form class="mform" id="el-add"><label>E-mail<input name="email" type="email" required></label><label>Nom complet<input name="nom" required></label><label>Formation<select name="formation">${optFormations()}</select></label><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="prevenir" checked style="min-height:auto;width:18px;height:18px"> Envoyer l'e-mail de bienvenue</label><button class="btn p" type="submit">Ajouter un apprenant</button></form>
+  const isA=SES.role==='admin';
+  zone().innerHTML=`${isA?'':'<p style="color:var(--mute)">Les ajouts et retraits d\'accès sont réservés à l\'administrateur, car ils touchent aux paiements.</p>'}<form class="mform" id="el-add"${isA?'':' hidden'}><label>E-mail<input name="email" type="email" required></label><label>Nom complet<input name="nom" required></label><label>Formation<select name="formation">${optFormations()}</select></label><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" name="prevenir" checked style="min-height:auto;width:18px;height:18px"> Envoyer l'e-mail de bienvenue</label><button class="btn p" type="submit">Ajouter un apprenant</button></form>
   <div class="mform"><label class="full">Rechercher<input id="el-q" value="${esc(ADM.q||'')}" placeholder="Nom ou e-mail"></label></div>
   <p style="color:var(--mute)">${L.length} inscription${L.length>1?'s':''}.</p>
   ${L.length?`<div class="atable"><table><thead><tr><th>Apprenant</th><th>Formation</th><th>Accès</th><th>Inscrit le</th><th>Dernière connexion</th><th>Progression</th><th></th></tr></thead><tbody>${L.map((e,i)=>{const c=CAT.find(x=>x.id===e.formation);const pct=c?Math.min(100,Math.round(e.faites*100/c.pages)):0;
-    return `<tr><td><b>${esc(e.nom)}</b><br><small>${esc(e.email)}</small></td><td>${esc(c?c.short:e.formation)}</td><td><span class="st-badge ${e.acces==='Actif'?'st-actif':'st-refus'}">${esc(e.acces)}</span></td><td>${esc(e.accorde)}</td><td>${esc(e.derniere||'jamais')}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div>${pct} %</div></td><td><button class="btn o" data-i="${i}">${e.acces==='Actif'?'Retirer l\'accès':'Réactiver'}</button></td></tr>`}).join('')}</tbody></table></div>`:'<p style="color:var(--mute)">Aucun apprenant.</p>'}`;
+    return `<tr><td><b>${esc(e.nom)}</b><br><small>${esc(e.email)}</small></td><td>${esc(c?c.short:e.formation)}</td><td><span class="st-badge ${e.acces==='Actif'?'st-actif':'st-refus'}">${esc(e.acces)}</span></td><td>${esc(e.accorde)}</td><td>${esc(e.derniere||'jamais')}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div>${pct} %</div></td><td>${isA?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" data-i="${i}">${e.acces==='Actif'?'Retirer l\'accès':'Réactiver'}</button><button class="btn o" data-s="${i}" title="Oblige cette personne à se reconnecter">Fermer ses sessions</button></div>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<p style="color:var(--mute)">Aucun apprenant.</p>'}`;
   $('el-q').oninput=e=>{ADM.q=e.target.value;clearTimeout(ADM.t);ADM.t=setTimeout(()=>admEleves(),400)};
   $('el-add').onsubmit=async e=>{e.preventDefault();const f=e.target;const x=await admApi('adm_accorder',{email:f.email.value.trim(),nom:f.nom.value.trim(),formation:f.formation.value,prevenir:f.prevenir.checked?'1':'0'});msg(x.ok?'Apprenant ajouté.':x.erreur,x.ok);if(x.ok)admEleves()};
+  zone().querySelectorAll('button[data-s]').forEach(b=>b.onclick=async()=>{const e=L[+b.dataset.s];if(!confirm(`Fermer toutes les sessions de ${e.nom} ? Cette personne devra se reconnecter avec un code.`))return;const x=await admApi('adm_revoquer',{email:e.email});msg(x.ok?'Sessions fermées.':x.erreur,x.ok)});
   zone().querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{const e=L[+b.dataset.i];const etat=e.acces==='Actif'?'Retiré':'Actif';if(etat==='Retiré'&&!confirm(`Retirer l'accès de ${e.nom} à cette formation ?`))return;const x=await admApi('adm_acces',{email:e.email,formation:e.formation,etat});msg(x.ok?'Accès mis à jour.':x.erreur,x.ok);admEleves()});
 }
 async function elevesOpts(){if(!ADM.cache.eleves){const r=await admApi('adm_eleves');ADM.cache.eleves=r.ok?r.eleves:[]}
@@ -1267,6 +1277,17 @@ async function admAnnonces(){
   ${r.annonces.length?r.annonces.map((a,i)=>`<div class="dcard"><div class="dtop"><b>${esc(a.titre)}</b><span class="st-badge ${a.statut==='Active'?'st-actif':'st-neutre'}">${esc(a.statut)}</span></div><p style="margin:0">${esc(a.message)}</p><small style="color:var(--mute)">${esc(a.date)} · ${a.formation==='toutes'?'Tous les apprenants':esc((CAT.find(x=>x.id===a.formation)||{}).short||a.formation)}</small><div class="acts"><button class="btn o" data-i="${i}">${a.statut==='Active'?'Archiver':'Réactiver'}</button></div></div>`).join(''):'<p style="color:var(--mute)">Aucune annonce.</p>'}`;
   $('an-add').onsubmit=async e=>{e.preventDefault();const f=e.target;const x=await admApi('adm_annonce',{titre:f.titre.value.trim(),message:f.message.value.trim(),formation:f.formation.value});msg(x.ok?'Annonce publiée.':x.erreur,x.ok);if(x.ok)admAnnonces()};
   zone().querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{const a=r.annonces[+b.dataset.i];const x=await admApi('adm_annonce_statut',{id:a.id,statut:a.statut==='Active'?'Archivée':'Active'});msg(x.ok?'Annonce mise à jour.':x.erreur,x.ok);admAnnonces()});
+}
+async function admJournal(){
+  const r=await admApi('adm_journal');if(!r.ok){zone().innerHTML=`<p>${esc(r.erreur)}</p>`;return}
+  const q=(ADM.jq||'').toLowerCase(),L=r.journal.filter(j=>!q||Object.values(j).join(' ').toLowerCase().includes(q));
+  const cls=x=>/^OK/.test(x)?'st-actif':/^(Refus|Bloqué|Erreur)/.test(x)?'st-refus':'st-verif';
+  zone().innerHTML=`<div class="mform" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><label>Filtrer<input id="jr-q" value="${esc(ADM.jq||'')}" placeholder="Action, personne, référence…"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><button class="btn o" type="button" id="jr-moi">Déconnecter tous mes appareils</button></div></div>
+  <p style="color:var(--mute);margin-top:0">Les 400 derniers événements : connexions de l'équipe, actions sensibles, refus, blocages et erreurs. Le journal ne contient ni code, ni clé, ni mot de passe. Les adresses des apprenants y sont masquées.</p>
+  ${L.length?`<div class="atable"><table><thead><tr><th>Date</th><th>Qui</th><th>Action</th><th>Cible</th><th>Détail</th><th>Résultat</th></tr></thead><tbody>${L.map(j=>`<tr><td style="white-space:nowrap">${esc(j.date)}</td><td><small>${esc(j.qui)}</small></td><td>${esc(j.action)}</td><td><small>${esc(j.cible)}</small></td><td><small>${esc(j.detail)}</small></td><td><span class="st-badge ${cls(String(j.resultat))}">${esc(j.resultat)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p style="color:var(--mute)">Aucun événement.</p>'}`;
+  $('jr-q').oninput=e=>{ADM.jq=e.target.value;clearTimeout(ADM.t);ADM.t=setTimeout(()=>admJournal(),300)};
+  $('jr-moi').onclick=async()=>{if(!confirm('Fermer votre session sur tous vos appareils, y compris celui-ci ?'))return;await api('deco_tout',{token:SES.token}).catch(()=>{});deconnecter();route()};
 }
 function admLiens(){
   const L=[...CAT.map(c=>[c.short,BASE+'#'+c.id]),['Demande d\'accès',BASE+'#demande'],['Avis',BASE+'#avis'],['Vérifier une attestation',BASE+'#verifier'],...domaines().map(k=>['Domaine '+k,BASE+'#domaine-'+slugD(k)])];
@@ -1392,6 +1413,5 @@ fetch('data/catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{CAT=c;$
  .catch(()=>{document.querySelectorAll('.cards').forEach(el=>el.innerHTML='<p>Le catalogue n\'a pas pu être chargé. Rechargez la page.</p>')});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#reqf input,#reqf textarea,#reqf select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

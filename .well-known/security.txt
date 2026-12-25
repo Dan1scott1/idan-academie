@@ -1,0 +1,4 @@
+Contact: mailto:ilungadaan@gmail.com
+Expires: 2027-12-25T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://dan1scott1.github.io/idan-academie/.well-known/security.txt
