@@ -49,7 +49,8 @@
       "modalites": "Cours en ligne à suivre à votre rythme, page par page, avec des exemples et des exercices corrigés. Un échange individuel sur Google Meet est proposé après chaque module, et une aide par WhatsApp entre deux séances.",
       "evaluation": "Des exercices corrigés à la fin de chaque module. Des tests de niveau et un examen final notés, passés en direct sur Google Meet sous la surveillance du formateur. Une attestation iDan Académie est délivrée selon le parcours réalisé.",
       "tarif": "9 dollars, tout compris"
-    }
+    },
+    "masque": true
   },
   {
     "id": "excel",

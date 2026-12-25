@@ -1,7 +1,7 @@
 {
   "name": "iDan Académie",
   "short_name": "iDan Académie",
-  "description": "École de formation en ligne à Kinshasa : bureautique, langues et numérique, du niveau débutant au niveau expert.",
+  "description": "École de formation en ligne à Kinshasa : bureautique, programmation et numérique, du niveau débutant au niveau expert.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

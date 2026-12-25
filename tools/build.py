@@ -123,7 +123,7 @@ def main():
         data.update(units=units, free=free, enc=encrypt(locked, pw[f["id"]], base64.b64decode(f["salt"])))
         json.dump(data, open(f"site/data/{f['id']}.json", "w", encoding="utf-8"), ensure_ascii=False)
         pages = sum(len(u["topics"]) for u in units)
-        catalog.append({k: f[k] for k in ("id", "short", "sub", "cat", "level")} | {"fiche": f.get("fiche", {})} | {
+        catalog.append({k: f[k] for k in ("id", "short", "sub", "cat", "level")} | {"fiche": f.get("fiche", {})} | ({"masque": True} if f.get("masque") else {}) | {
             "modules": sum(u["kind"] == "module" for u in units),
             "unitLabel": next(u["label"].split()[0] for u in units if u["kind"] == "module"),
             "evals": sum(u["kind"] in ("test", "exam") for u in units), "pages": pages,

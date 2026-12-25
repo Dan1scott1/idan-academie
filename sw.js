@@ -1,7 +1,7 @@
 /* iDan Académie : lecture hors ligne.
    Les pages et les cours sont pris sur le réseau en priorité, puis gardés pour une lecture sans connexion.
    Le serveur (Google) n'est jamais mis en cache : connexion, demandes et paiements restent toujours en ligne. */
-const CACHE = 'idan-v1';
+const CACHE = 'idan-v2';
 const BASE = new URL('./', self.location).pathname;
 const SOCLE = ['', 'index.html', 'manifest.webmanifest', 'dan.jpg', 'data/catalog.json',
   'marque/logo-blanc.svg', 'marque/logo-bleu.svg', 'marque/symbole-blanc.svg', 'marque/icone-application.svg', 'marque/icone-192.png'];
