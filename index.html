@@ -5,7 +5,7 @@
 <script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(window.location.href)}catch(e){}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://dan1scott1.github.io/idan-academie/#ecole", "name": "iDan Académie", "url": "https://dan1scott1.github.io/idan-academie/", "logo": "https://dan1scott1.github.io/idan-academie/marque/icone-512.png", "email": "ilungadaan@gmail.com", "telephone": "+243839332214", "address": {"@type": "PostalAddress", "addressLocality": "Kinshasa", "addressCountry": "CD"}, "founder": {"@type": "Person", "name": "Dan Ilunga"}}, {"@type": "Course", "name": "Microsoft Access 2016", "description": "Du niveau débutant au niveau expert. Vous créez une vraie base de gestion commerciale, avec ses tables, ses requêtes, ses formulaires, ses factures, ses macros et son code VBA.", "url": "https://dan1scott1.github.io/idan-academie/#access", "inLanguage": "fr", "provider": {"@id": "https://dan1scott1.github.io/idan-academie/#ecole"}, "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "category": "Paid"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}, {"@type": "Course", "name": "Microsoft Excel", "description": "Du niveau débutant au niveau expert. Vous apprenez les formules, les fonctions, les graphiques, les tableaux croisés dynamiques et les macros, avec les vrais chiffres d'une entreprise.", "url": "https://dan1scott1.github.io/idan-academie/#excel", "inLanguage": "fr", "provider": {"@id": "https://dan1scott1.github.io/idan-academie/#ecole"}, "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "category": "Paid"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}, {"@type": "Course", "name": "Microsoft Word", "description": "Du niveau débutant au niveau expert. Vous produisez des courriers, des rapports longs avec sommaire, des publipostages et des modèles propres, comme un professionnel.", "url": "https://dan1scott1.github.io/idan-academie/#word", "inLanguage": "fr", "provider": {"@id": "https://dan1scott1.github.io/idan-academie/#ecole"}, "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "category": "Paid"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}, {"@type": "Course", "name": "Programmation Python", "description": "Du niveau débutant au niveau expert. Vous écrivez vos premiers programmes, puis vous automatisez de vrais rapports à partir de fichiers de ventes. Aucune connaissance préalable n'est demandée.", "url": "https://dan1scott1.github.io/idan-academie/#python", "inLanguage": "fr", "provider": {"@id": "https://dan1scott1.github.io/idan-academie/#ecole"}, "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "category": "Paid"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}, {"@type": "Course", "name": "Microsoft PowerPoint", "description": "Du niveau débutant au niveau expert. Vous créez des présentations claires et cohérentes, avec vos propres modèles, des graphiques lisibles et des animations utiles. Vous apprenez aussi à présenter avec assurance.", "url": "https://dan1scott1.github.io/idan-academie/#powerpoint", "inLanguage": "fr", "provider": {"@id": "https://dan1scott1.github.io/idan-academie/#ecole"}, "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD", "category": "Paid"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online"}}]}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gZvmvhJ3FOvKr76EHRYq6OpHU4jKVO3S9Em6zB+Tx20=' 'sha256-nK29jl+zLA862OQB0tA16Zh9NvzCBjnCjFv7nfJAnXk=' 'sha256-/AbDP8Ab6Kh7GY7qYyKDyxA5/ZLd9oP+qDroGy8BdZU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gZvmvhJ3FOvKr76EHRYq6OpHU4jKVO3S9Em6zB+Tx20=' 'sha256-nK29jl+zLA862OQB0tA16Zh9NvzCBjnCjFv7nfJAnXk=' 'sha256-1T6Mc6wOaDBtzw+8aDP0OnqC5v4/yI92qGy8sQrxY+k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iDan Académie</title>
@@ -935,6 +935,15 @@ async function lienMagique(h){
   catch(x){toast('Connexion impossible. Vérifiez votre réseau et réessayez.')}
   route();
 }
+async function lienBienvenue(h){
+  const jeton=h.slice(10);
+  history.replaceState(null,'',location.pathname+'#compte');
+  try{const r=await api('bienvenue',{jeton});
+    if(r.ok){await appliquerSession(r);toast('Bienvenue ! Votre formation est ouverte.');try{burst()}catch(e){}history.replaceState(null,'',location.pathname+'#'+(r.ouvrir||'compte'))}
+    else toast((r.erreur||'Ce lien ne marche plus.')+' Connectez-vous avec votre adresse e-mail.')}
+  catch(x){toast('Connexion impossible. Vérifiez votre réseau et réessayez.')}
+  route();
+}
 function loginBox(el,apres){
   let email='';
   const etape1=()=>{el.innerHTML=`<form class="login"><label for="lg-mail" class="info">Votre adresse e-mail</label><input id="lg-mail" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.com" required><p class="err" id="lg-err" aria-live="polite"></p><button class="btn p" type="submit">Recevoir mon code</button></form>`;
@@ -1498,6 +1507,7 @@ async function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'accueil';
   arreterAudio();
   if(h.startsWith('lien.'))return lienMagique(h);
+  if(h.startsWith('bienvenue.'))return lienBienvenue(h);
   let title='iDan Académie';
   if(['accueil','formations','formateur'].includes(h)){show(h);if(h==='formateur')title='Direction pédagogique · iDan Académie'}
   else if(h==='reserver'){location.replace(meetHref('réservation depuis mon e-mail de bienvenue'));return}
