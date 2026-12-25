@@ -1,0 +1,16 @@
+{
+  "name": "iDan Académie",
+  "short_name": "iDan Académie",
+  "description": "École de formation en ligne à Kinshasa : bureautique, langues et numérique, du niveau débutant au niveau expert.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071033",
+  "theme_color": "#0B1A52",
+  "icons": [
+    { "src": "marque/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "marque/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "marque/icone-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

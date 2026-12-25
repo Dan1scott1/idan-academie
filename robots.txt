@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /idan-academie/
+Sitemap: https://dan1scott1.github.io/idan-academie/sitemap.xml
