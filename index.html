@@ -45,6 +45,21 @@ footer svg.ico{width:17px;height:17px;margin:0 8px 0 0;display:inline-block;vert
 </style>
 </head>
 <body>
+<div id="chargeur" role="status" aria-label="Chargement d'iDan Académie">
+<img src="marque/symbole-blanc.svg" alt="" width="64" height="64">
+<span class="ch-nom">iDan Académie</span>
+<span class="ch-barre"><i></i></span>
+</div>
+<style>
+#chargeur{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#071033;transition:opacity .5s ease,visibility .5s}
+#chargeur.fini{opacity:0;visibility:hidden}
+#chargeur img{width:64px;height:64px;animation:ch-souffle 1.8s ease-in-out infinite}
+#chargeur .ch-nom{font-family:Gabarito,'Red Hat Text',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.04em;color:#f1f3fc}
+#chargeur .ch-barre{position:relative;width:120px;height:3px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+#chargeur .ch-barre i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:3px;background:#e0115f;animation:ch-glisse 1.2s ease-in-out infinite}
+@keyframes ch-souffle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.94);opacity:.75}}
+@keyframes ch-glisse{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+</style>
 
 <style>
 .top{position:sticky;top:0;z-index:30;height:64px;display:flex;align-items:center;gap:14px;padding:0 max(18px,calc(50% - 582px));color:#fff;background:var(--band)}
@@ -833,6 +848,19 @@ async function verifierSession(){
 const progAttente={};
 function syncProg(fid){if(!SES||!APPS_URL||!fid)return;clearTimeout(progAttente[fid]);
   progAttente[fid]=setTimeout(()=>{const ids=Object.keys(done).filter(k=>k.startsWith(fid+'-')).join(',');api('prog',{token:SES.token,formation:fid,ids}).catch(()=>{})},1500)}
+function finChargeur(){const c=document.getElementById('chargeur');if(c&&!c.classList.contains('fini')){c.classList.add('fini');setTimeout(()=>c.remove(),600)}}
+setTimeout(finChargeur,8000);
+async function lienMagique(h){
+  const [,e64,code]=h.split('.');let email='';
+  try{email=atob((e64||'').replace(/-/g,'+').replace(/_/g,'/'))}catch(x){}
+  history.replaceState(null,'',location.pathname+'#compte');
+  if(!email||!/^\d{6}$/.test(code||'')){toast("Ce lien de connexion n'est pas valable.");return route()}
+  try{const r=await api('verif',{email,code});
+    if(r.ok){await appliquerSession(r);toast('Vous êtes connecté.');history.replaceState(null,'',location.pathname+(SES.role==='apprenant'?'#compte':'#admin'))}
+    else toast((r.erreur||'Ce lien ne marche plus.')+' Demandez un nouveau code.')}
+  catch(x){toast('Connexion impossible. Vérifiez votre réseau et réessayez.')}
+  route();
+}
 function loginBox(el,apres){
   let email='';
   const etape1=()=>{el.innerHTML=`<form class="login"><label for="lg-mail" class="info">Votre adresse e-mail</label><input id="lg-mail" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.com" required><p class="err" id="lg-err" aria-live="polite"></p><button class="btn p" type="submit">Recevoir mon code</button></form>`;
@@ -1271,6 +1299,7 @@ function show(v){views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));$('pla
 }
 async function route(){
   const h=decodeURIComponent(location.hash.slice(1))||'accueil';
+  if(h.startsWith('lien.'))return lienMagique(h);
   let title='iDan Académie';
   if(['accueil','formations','formateur'].includes(h)){show(h);if(h==='formateur')title='Le formateur · iDan Académie'}
   else if(h==='reserver'){location.replace(meetHref('réservation depuis mon e-mail de bienvenue'));return}
@@ -1302,7 +1331,7 @@ $('menu').onclick=()=>{const s=$('side').classList.toggle('show');$('menu').setA
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey||!$('player').classList.contains('on'))return;if(e.key==='ArrowRight')$('next')?.click();if(e.key==='ArrowLeft')$('prev')?.click()});
 addEventListener('hashchange',route);
 
-fetch('data/catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{CAT=c;$('r-form').innerHTML=CAT.map(x=>`<option>${esc(x.short)}</option>`).join('');renderCards();updReq();fillAvisForm();loadAvis();if(!SES)CAT.forEach(c=>store.del('idan-key-'+c.id));majNav();route();verifierSession()})
+fetch('data/catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{CAT=c;$('r-form').innerHTML=CAT.map(x=>`<option>${esc(x.short)}</option>`).join('');renderCards();updReq();fillAvisForm();loadAvis();if(!SES)CAT.forEach(c=>store.del('idan-key-'+c.id));majNav();route();finChargeur();verifierSession()}).catch(finChargeur)
  .catch(()=>{document.querySelectorAll('.cards').forEach(el=>el.innerHTML='<p>Le catalogue n\'a pas pu être chargé. Rechargez la page.</p>')});
 }
 </script>
